@@ -28,17 +28,26 @@
 %{0pt}
 %{\bfseries}{\normalfont}
 
-
+%\newcommand{\chapterbox}[1]{
+%	\def\chapIndent{2mm}
+%	\def\boxHeight{2cm}
+%	\begin{tikzpicture}[rounded corners,thick]
+%		\node (title) at (0,0) {\chaptername};
+%		\draw (title.west) --++(180:\chapIndent) --++(90:\boxHeight) --++(0:\textwidth) --++(-90:\boxHeight) -- (title.east);
+%		\node[anchor=west,fill=white,inner xsep=0pt,xshift=\chapIndent,draw,yshift=\boxHeight/2] (chapternumber) at (title.east) {\fontsize{110}{132} \selectfont \thechapter};
+%		\path let \p1 = (chapternumber.east) in
+%		node[anchor=west,text width = 0.8\textwidth - \x1](label) at (chapternumber.east) {\text{\Huge#1}};
+%	\end{tikzpicture}
+%}
 
 \newcommand{\chapterbox}[1]{
-	\def\chapIndent{2mm}
+	\def\chapIndent{-3mm}
 	\def\boxHeight{2cm}
 	\begin{tikzpicture}[rounded corners,thick]
-	\node (title) at (0,0) {\chaptername};
-	\draw (title.west) --++(180:\chapIndent) --++(90:\boxHeight) --++(0:\textwidth) --++(-90:\boxHeight) -- (title.east);
-	\node[anchor=west,fill=white,inner xsep=0pt,xshift=\chapIndent,draw,yshift=\boxHeight/2] (chapternumber) at (title.east) {\fontsize{110}{132} \selectfont \thechapter};
+	\draw (0,0) --++(90:\boxHeight) --++(0:\textwidth) --++(-90:\boxHeight) -- (0,0);
+	\node[anchor=west,fill=white,inner xsep=0pt,xshift=\chapIndent,draw,yshift=\boxHeight/2] (chapternumber) at (0,0) {\fontsize{110}{132} \selectfont \thechapter};
 	\path let \p1 = (chapternumber.east) in
-		node[anchor=west,text width = 0.8\textwidth - \x1](label) at (chapternumber.east) {\Huge#1};
+		node[anchor=west,text width = \textwidth - \x1](label) at (chapternumber.east) {\text{\huge#1}};
 	\end{tikzpicture}
 }
 
@@ -56,16 +65,16 @@
 	\end{tikzpicture}
 }
 
-%\newcommand{\subsectionbox}[1]{
-%	\def\chapIndent{2mm}
-%	\def\boxHeight{1cm}
-%	\begin{tikzpicture}[rounded corners,thick]
-%	\node[anchor=west,fill=white,draw,inner xsep=0mm] (chapternumber) at (0,0) {\fontsize{40}{48} \selectfont \roman{\thesubsection}};
-%	\begin{pgfonlayer}{bg}    % select the background layer
-%	\node[anchor=west,draw,xshift=-5mm](label) at (chapternumber.east) {\hspace*{5mm}\huge#1};
-%	\end{pgfonlayer}
-%	\end{tikzpicture}
-%}
+\newcommand{\subsectionbox}[1]{
+	\def\chapIndent{2mm}
+	\def\boxHeight{1cm}
+	\begin{tikzpicture}[rounded corners,thick]
+	\node[anchor=west,fill=white,draw,inner xsep=0mm] (chapternumber) at (0,0) {\fontsize{40}{48} \selectfont \roman{\thesubsection}};
+	\begin{pgfonlayer}{bg}    % select the background layer
+	\node[anchor=west,draw,xshift=-5mm](label) at (chapternumber.east) {\hspace*{5mm}\huge#1};
+	\end{pgfonlayer}
+	\end{tikzpicture}
+}
 %END_FOLD
 
 %BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Table of contents
@@ -83,8 +92,8 @@
 	\pagebreak[3]%                        Seitenumbruch hier erlauben
 	\noindent%                            nicht einr√ºcken
 	{\bfseries\huge %
-		%   \Roman{chapter}%
-		%   \hspace{1ex}%
+		   \Roman{chapter}%
+		   \hspace{1ex}%
 		\rmfamily #1%
 	}%
 	\hfill%
@@ -101,7 +110,7 @@
 	\nopagebreak[2]%                      m√∂glichst kein Seitenumbruch
 }
 
-%% subsection
+% subsection
 \renewcommand{\l@subsection}[2]{%
 	\noindent\hspace{1cm}%                hor. Einr√ºcken (2cm)
 	\normalfont\rmfamily #1\dottedtocline#2%                           Text + Nummer

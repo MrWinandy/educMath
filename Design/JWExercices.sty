@@ -122,6 +122,12 @@ minimum height=.5cm,
 
 \newcommand{\printExoswithBreaksAfter}[1][]{
 	%	\vspace{-1.75\baselineskip}%
+	\begin{center}
+		\begin{tikzpicture}
+			\node[exosty,inner sep=5pt] (exo) {\Huge\bfseries\textsf{Exercices}};
+		\end{tikzpicture}
+	\end{center}
+	\setcounter{exo}{0}
 	\setlength{\columnseprule}{2pt}
 	\def\columnseprulecolor{\color{\exoColor!80}}
 	\begin{multicols}{2}%
@@ -137,9 +143,53 @@ minimum height=.5cm,
 	%	\vspace{-.5cm}%
 	%\noindent\color{\scriptcolor}\rule[0cm]{\textwidth}{1.5pt}%
 }
+
+\newcommand{\printSolswithBreaksAfter}[1][]{
+	%	\vspace{-1.75\baselineskip}%
+	\begin{center}
+		\begin{tikzpicture}
+			\node[exosty,inner sep=5pt] (exo) {\Huge\bfseries\textsf{Solutions}};
+		\end{tikzpicture}
+	\end{center}
+	\setcounter{exo}{0}
+	\setlength{\columnseprule}{2pt}
+	\def\columnseprulecolor{\color{\exoColor!80}}
+	\begin{multicols}{2}%
+		\foreach \x/\y in \exos {
+			\foreach \i in {#1}{
+				\ifnum \value{exo}=\i
+				\columnbreak 
+				\fi
+			}
+			\exo \y 
+		}
+	\end{multicols}%
+	%	\vspace{-.5cm}%
+	%\noindent\color{\scriptcolor}\rule[0cm]{\textwidth}{1.5pt}%
+}
 %END_FOLD
 
+%BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
 
+\newcommand{\addexoCB}[2]{
+	\addexoInternal{#1}{#2}
+	\printExoSol{#1}{}
+}
+
+\newcommand{\addexoCA}[2]{
+	\addexoInternal{\textbf{CA:} #1}{\textbf{CA:} #2}
+	\printExoSol{\textbf{CA:} #1}{}
+}
+
+\newcommand{\addexoGIG}[2]{
+	\addexoInternal{\includegraphics[height=1em]{images/Hot Pepper Emoji.png} #1}{\includegraphics[height=1em]{images/Hot Pepper Emoji.png} #2}
+	\printExoSol{\includegraphics[height=1em]{images/Hot Pepper Emoji.png} #1}{}
+}
+
+
+
+
+%END_FOLD
 
 
 

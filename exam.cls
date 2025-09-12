@@ -28,7 +28,7 @@
 \DeclareOptionX{level}{\def\rattrapage{#1}}
 \ProcessOptionsX
 
-\LoadClass{designBase} %a4paper; landscape
+\LoadClass[14pt]{designBase} %a4paper; landscape
 
 
 \RequirePackage{lastpage}
@@ -94,9 +94,62 @@
 			\textbf{Processus aléatoires /\newline Données} & #5 &&\\
 			\hline
 		\end{tabular}\\
-	{\tiny \textbf{Niveaux} :mauvais (M) ; insuffisant (I) ; satisfaisant (S) ; bien (B) ; très bien (TB) ; non évalué (NE)}
+	{\tiny \textbf{Niveaux} : mauvais (M) ; insuffisant (I) ; satisfaisant (S) ; bien (B) ; très bien (TB) ; non évalué (NE)}
 	\end{center}
 }
+
+\newcommand{\compTableauSix}[4]{
+	\begin{center}
+		\setstretch{1}\setlength{\extrarowheight}{5pt}
+		\footnotesize
+		\begin{tabular}{|p{5cm}|m{1.7cm}||p{5cm}|m{1.7cm}|}
+			\hline
+			\textbf{Compétence} & \textbf{Évaluation} & \textbf{Compétence} & \textbf{Évaluation} \\
+			\hline \hline
+			\textbf{Nombres et opérations} & #1 & \textbf{Figures du plan} & #2 \\
+			\hline
+			\textbf{Résolution de problèmes} & #3 & \textbf{Argumenter / communiquer} & #4 \\
+			\hline
+		\end{tabular}\\
+		{\tiny \textbf{Niveaux} : mauvais (M) ; insuffisant (I) ; satisfaisant (S) ; bien (B) ; très bien (TB) ; non évalué (NE)}
+	\end{center}
+}
+
+%\newcommand{\compTableau}[5]{
+%	\begin{center}
+%		\setstretch{1}\setlength{\extrarowheight}{5pt}
+%		\footnotesize
+%		\begin{tabular}{|p{4.5cm}|m{1.7cm}||p{2.7cm}|m{1.7cm}|}
+%			\hline
+%			\textbf{Compétence} & \textbf{Évaluation} & \textbf{Compétence} & \textbf{Évaluation} \\
+%			\hline \hline
+%			\textbf{Nombres et opérations / dépendance et variation} & #1 & \textbf{Figures du plan\newline et de l'espace} & #2 \\
+%			\hline
+%			\textbf{Résolution de problèmes / modéliser} & #3 & \textbf{Argumenter /\newline communiquer} & #4 \\
+%			\hline
+%			\textbf{Processus aléatoires /\newline Données} & #5 &&\\
+%			\hline
+%		\end{tabular}\\
+%		{\tiny \textbf{Niveaux} : mauvais (M) ; insuffisant (I) ; satisfaisant (S) ; bien (B) ; très bien (TB) ; non évalué (NE)}
+%	\end{center}
+%}
+%
+%\newcommand{\compTableauSix}[4]{
+%	\begin{center}
+%		\setstretch{1}\setlength{\extrarowheight}{5pt}
+%		\footnotesize
+%		\begin{tabular}{|p{4.5cm}|m{1.7cm}||p{2.7cm}|m{1.7cm}|}
+%			\hline
+%			\textbf{Compétence} & \textbf{Évaluation} & \textbf{Compétence} & \textbf{Évaluation} \\
+%			\hline \hline
+%			\textbf{Nombres et opérations / dépendance et variation} & #1 & \textbf{Figures du plan\newline et de l'espace} & #2 \\
+%			\hline
+%			\textbf{Résolution de problèmes / modéliser} & #3 & \textbf{Argumenter /\newline communiquer} & #4 \\
+%			\hline
+%		\end{tabular}\\
+%		{\tiny \textbf{Niveaux} : mauvais (M) ; insuffisant (I) ; satisfaisant (S) ; bien (B) ; très bien (TB) ; non évalué (NE)}
+%	\end{center}
+%}
 
 
 \newcommand{\turnpage}{
@@ -232,14 +285,14 @@
 
 \newcommand*{\totalQuestPoints}[1]{\expandafter\addtocounter\expandafter{\currentCounter}{#1}}
 
-\newenvironment{quest}{
+\newenvironment{quest}[1][]{
 	\refstepcounter{newtemp}
 	\def\baseName{count}
 	\edef\currentCounter{\baseName\thenewtemp}
 	\expandafter\newtotcounter\expandafter{\currentCounter}
 		
 	\bigskip
-	{\bfseries\large Question \arabic{newtemp}} \hfill {
+	{\bfseries\large Question \arabic{newtemp} #1} \hfill {
 		\begin{tikzpicture}[baseline=-0.1cm]
 		\node(p) at (0,-0.2) {\huge $ \frac{\Huge \  }{\number\expandafter\totvalue\expandafter{\currentCounter}} $};
 		\node[circle,draw,inner sep=0.2cm, label=](p) at (0,0) {\phantom{\huge $ \frac{\Huge \  }{\number\expandafter\totvalue\expandafter{\currentCounter}} $}};
@@ -249,7 +302,7 @@
 }
 
 
-\newcommand{\framedPoints}[2][true]{{\normalsize$\frac{\phantom{#2}}{#2}$}\ifthenelse{\boolean{#1}}{\totalQuestPoints{#2}}{}}
+\newcommand{\framedPoints}[2][true]{{\normalsize$\frac{\phantom{0,5}}{#2}$}\ifthenelse{\boolean{#1}}{\totalQuestPoints{#2}}{}}
 
 \newcommand{\points}[1]{\marginnote{\normalsize $ \frac{\ }{#1} $} \totalQuestPoints{#1}}
 \newcommand{\doublepoints}[2]{\marginnote{\normalsize $ \frac{\ }{#1} \quad \frac{\ }{#2} $} \totalQuestPoints{#1} \totalQuestPoints{#2}}

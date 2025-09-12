@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020) (preloaded format=pdflatex 2020.12.12)  9 FEB 2022 10:14
+This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020) (preloaded format=pdflatex 2020.12.12)  7 APR 2022 11:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1904,12 +1904,64 @@ Package: JWExercices
 )
 (/Users/jeffwinandy/Library/texmf/tex/latex/educMath/Design/JWFormats.sty
 Package: JWFormats 
-\pgf@layerbox@bg=\box140
-\pgf@layerboxsaved@bg=\box141
 )
 (/Users/jeffwinandy/Library/texmf/tex/latex/educMath/Design/JWLists.sty
 Package: JWLists 
 ))
+
+Package scrlayer-scrpage Warning: Command deprecated!
+(scrlayer-scrpage)                Usage of `\setheadtopline', `\setheadsepline'
+,
+(scrlayer-scrpage)                `\setfootsepline', and `\setfootbotline'
+(scrlayer-scrpage)                became deprecated with scrlayer-scrpage.
+(scrlayer-scrpage)                You should use KOMA-Script options
+(scrlayer-scrpage)                `headsepline', `headtopline', `footsepline',
+(scrlayer-scrpage)                or `footbotline' with values
+(scrlayer-scrpage)                `<line thickness>:<line length>' to setup
+(scrlayer-scrpage)                the line length and thickness, and
+(scrlayer-scrpage)                `\setkomafont' or `\addtokomafont' to
+(scrlayer-scrpage)                setup the colour on input line 49.
+
+
+Package scrlayer-scrpage Warning: Command deprecated!
+(scrlayer-scrpage)                Usage of `\setheadtopline', `\setheadsepline'
+,
+(scrlayer-scrpage)                `\setfootsepline', and `\setfootbotline'
+(scrlayer-scrpage)                became deprecated with scrlayer-scrpage.
+(scrlayer-scrpage)                You should use KOMA-Script options
+(scrlayer-scrpage)                `headsepline', `headtopline', `footsepline',
+(scrlayer-scrpage)                or `footbotline' with values
+(scrlayer-scrpage)                `<line thickness>:<line length>' to setup
+(scrlayer-scrpage)                the line length and thickness, and
+(scrlayer-scrpage)                `\setkomafont' or `\addtokomafont' to
+(scrlayer-scrpage)                setup the colour on input line 52.
+
+) (/Users/jeffwinandy/Library/texmf/tex/latex/educMath/educMath.sty
+Package: educMath 2018/09/25 Education Math Package
+
+(/Users/jeffwinandy/Library/texmf/tex/latex/educMath/Math/JWGeneralPurposeMath.
+sty
+Package: JWGeneralPurposeMath 
+) (/Users/jeffwinandy/Library/texmf/tex/latex/educMath/Math/JWGeometry.sty
+Package: JWGeometry 
+)
+(/Users/jeffwinandy/Library/texmf/tex/latex/educMath/Math/JWTables.sty
+Package: JWTables 
+)
+(/Users/jeffwinandy/Library/texmf/tex/latex/educMath/Math/JWGraphs.sty
+
+LaTeX Warning: You have requested package `JWGraphs',
+               but the package provides `/JWGraphs'.
+
+Package: /JWGraphs 
+) (/Users/jeffwinandy/Library/texmf/tex/latex/educMath/Math/JWFractions.sty
+\c@tmpcounter=\count425
+)
+(/Users/jeffwinandy/Library/texmf/tex/latex/educMath/Math/JWAlgebra.sty
+Package: JWAlgebra 
+)
+\c@itemcounter=\count426
+)
 (/Users/jeffwinandy/Library/texmf/tex/latex/educMath/Design/JWOldTheme.sty
 Package: JWOldTheme 
 \rand=\skip273
@@ -1943,62 +1995,7 @@ Package scrlayer-scrpage Warning: Command deprecated!
 (scrlayer-scrpage)                setup the colour on input line 305.
 
 \chapterline=\skip274
-)
-
-Package scrlayer-scrpage Warning: Command deprecated!
-(scrlayer-scrpage)                Usage of `\setheadtopline', `\setheadsepline'
-,
-(scrlayer-scrpage)                `\setfootsepline', and `\setfootbotline'
-(scrlayer-scrpage)                became deprecated with scrlayer-scrpage.
-(scrlayer-scrpage)                You should use KOMA-Script options
-(scrlayer-scrpage)                `headsepline', `headtopline', `footsepline',
-(scrlayer-scrpage)                or `footbotline' with values
-(scrlayer-scrpage)                `<line thickness>:<line length>' to setup
-(scrlayer-scrpage)                the line length and thickness, and
-(scrlayer-scrpage)                `\setkomafont' or `\addtokomafont' to
-(scrlayer-scrpage)                setup the colour on input line 47.
-
-
-Package scrlayer-scrpage Warning: Command deprecated!
-(scrlayer-scrpage)                Usage of `\setheadtopline', `\setheadsepline'
-,
-(scrlayer-scrpage)                `\setfootsepline', and `\setfootbotline'
-(scrlayer-scrpage)                became deprecated with scrlayer-scrpage.
-(scrlayer-scrpage)                You should use KOMA-Script options
-(scrlayer-scrpage)                `headsepline', `headtopline', `footsepline',
-(scrlayer-scrpage)                or `footbotline' with values
-(scrlayer-scrpage)                `<line thickness>:<line length>' to setup
-(scrlayer-scrpage)                the line length and thickness, and
-(scrlayer-scrpage)                `\setkomafont' or `\addtokomafont' to
-(scrlayer-scrpage)                setup the colour on input line 50.
-
-) (/Users/jeffwinandy/Library/texmf/tex/latex/educMath/educMath.sty
-Package: educMath 2018/09/25 Education Math Package
-
-(/Users/jeffwinandy/Library/texmf/tex/latex/educMath/Math/JWGeneralPurposeMath.
-sty
-Package: JWGeneralPurposeMath 
-) (/Users/jeffwinandy/Library/texmf/tex/latex/educMath/Math/JWGeometry.sty
-Package: JWGeometry 
-)
-(/Users/jeffwinandy/Library/texmf/tex/latex/educMath/Math/JWTables.sty
-Package: JWTables 
-)
-(/Users/jeffwinandy/Library/texmf/tex/latex/educMath/Math/JWGraphs.sty
-
-LaTeX Warning: You have requested package `JWGraphs',
-               but the package provides `/JWGraphs'.
-
-Package: /JWGraphs 
-) (/Users/jeffwinandy/Library/texmf/tex/latex/educMath/Math/JWFractions.sty
-\c@tmpcounter=\count425
-)
-(/Users/jeffwinandy/Library/texmf/tex/latex/educMath/Math/JWAlgebra.sty
-Package: JWAlgebra 
-)
-\c@itemcounter=\count426
-)
-(./testest.aux)
+) (./testest.aux)
 \openout1 = `testest.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 6.
@@ -2031,7 +2028,7 @@ LaTeX Info: Redefining \up on input line 6.
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count427
 \scratchdimen=\dimen365
-\scratchbox=\box142
+\scratchbox=\box140
 \nofMPsegments=\count428
 \nofMParguments=\count429
 \everyMPshowfont=\toks62
@@ -2049,7 +2046,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-\AtBeginShipoutBox=\box143
+\AtBeginShipoutBox=\box141
 Package hyperref Info: Link coloring OFF on input line 6.
 
 (/usr/local/texlive/2020/texmf-dist/tex/latex/hyperref/nameref.sty
@@ -2171,62 +2168,83 @@ LaTeX Font Info:    Trying to load font information for OT1+lmtt on input line
 (/usr/local/texlive/2020/texmf-dist/tex/latex/lm/ot1lmtt.fd
 File: ot1lmtt.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-chapter 1.
-LaTeX Font Info:    Trying to load font information for T1+lmss on input line 8
+chapter I.
+! You can't use `\par' after \the.
+\ttl@newpage ...nobreakfalse \everypar {}\fi \par 
+                                                  \ifdim \prevdepth >\z@ \vs...
+l.8 \chapter{first chapter}
+                           
+I'm forgetting what you said and using zero instead.
+
+! Improper \prevdepth.
+\ttl@newpage ...ypar {}\fi \par \ifdim \prevdepth 
+                                                  >\z@ \vskip -\ifdim \prevd...
+l.8 \chapter{first chapter}
+                           
+You can refer to \spacefactor only in horizontal mode;
+you can refer to \prevdepth only in vertical mode; and
+neither of these is meaningful inside \write. So
+I'm forgetting what you said and using zero instead.
+
+
+Package scrlayer-scrpage Warning: \headheight to low.
+(scrlayer-scrpage)                At least 19.91692pt needed,
+(scrlayer-scrpage)                but only 17.0pt found.
+(scrlayer-scrpage)                I'll enlarge \headheight, for further
+(scrlayer-scrpage)                processing, but you should do this yourself,
+(scrlayer-scrpage)                e.g., setting typearea's option
+(scrlayer-scrpage)                `headheight=19.91692pt'.
+(scrlayer-scrpage)                I'll also decrease \topmargin on input line 8
 .
-(/usr/local/texlive/2020/texmf-dist/tex/latex/lm/t1lmss.fd
-File: t1lmss.fd 2009/10/30 v1.6 Font defs for Latin Modern
-)
-! Missing number, treated as zero.
-<to be read again> 
-                   }
-l.10 \section{first section}
-                            
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
 
-! Illegal unit of measure (pt inserted).
-<to be read again> 
-                   }
-l.10 \section{first section}
-                            
-Dimensions can be in units of em, ex, in, pt, pc,
-cm, mm, dd, cc, nd, nc, bp, or sp; but yours is a new one!
-I'll assume that you meant to say pt, for printer's points.
-To recover gracefully from this error, it's best to
-delete the erroneous units; e.g., type `2' to delete
-two letters. (See Chapter 27 of The TeXbook.)
 
-! Missing number, treated as zero.
-<to be read again> 
-                   }
-l.10 \section{first section}
-                            
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
+Overfull \vbox (2.91692pt too high) has occurred while \output is active []
 
-! Illegal unit of measure (pt inserted).
-<to be read again> 
-                   }
-l.10 \section{first section}
-                            
-Dimensions can be in units of em, ex, in, pt, pc,
-cm, mm, dd, cc, nd, nc, bp, or sp; but yours is a new one!
-I'll assume that you meant to say pt, for printer's points.
-To recover gracefully from this error, it's best to
-delete the erroneous units; e.g., type `2' to delete
-two letters. (See Chapter 27 of The TeXbook.)
 
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 14.
 [1{/usr/local/texlive/2020/texmf-var/fonts/map/pdftex/updmap/pdftex.map}
 
 
 
+
 ]
-[2]
+! Argument of \@xdblarg has an extra }.
+<inserted text> 
+                \par 
+l.8 \chapter{first chapter}
+                           
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+
+Runaway argument?
+! Paragraph ended before \@xdblarg was complete.
+<to be read again> 
+                   \par 
+l.8 \chapter{first chapter}
+                           
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 14.
+
+Package scrlayer-scrpage Warning: \headheight to low.
+(scrlayer-scrpage)                At least 19.95973pt needed,
+(scrlayer-scrpage)                but only 19.91692pt found.
+(scrlayer-scrpage)                I'll enlarge \headheight, for further
+(scrlayer-scrpage)                processing, but you should do this yourself,
+(scrlayer-scrpage)                e.g., setting typearea's option
+(scrlayer-scrpage)                `headheight=19.95973pt'.
+(scrlayer-scrpage)                I'll also decrease \topmargin on input line 2
+1.
+
+[2
+
+] [3]
 Package atveryend Info: Empty hook `BeforeClearDocument' on input line 23.
 Package atveryend Info: Empty hook `AfterLastShipout' on input line 23.
  (./testest.aux)
@@ -2236,27 +2254,30 @@ Package rerunfilecheck Info: File `testest.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 49774 strings out of 480608
- 1188507 string characters out of 5903629
- 1834496 words of memory out of 5000000
- 64559 multiletter control sequences out of 15000+600000
- 583113 words of font info for 73 fonts, out of 8000000 for 9000
+ 49756 strings out of 480608
+ 1188079 string characters out of 5903629
+ 1837313 words of memory out of 5000000
+ 64539 multiletter control sequences out of 15000+600000
+ 589631 words of font info for 75 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 107i,19n,131p,10104b,2225s stack positions out of 5000i,500n,10000p,200000b,80000s
-{/usr/local/texlive/2020/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/lo
-cal/texlive/2020/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local/texlive/20
-20/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/local/texlive/2020/texmf-d
-ist/fonts/enc/dvips/lm/lm-ec.enc}</usr/local/texlive/2020/texmf-dist/fonts/type
-1/public/lm/lmcsco10.pfb></usr/local/texlive/2020/texmf-dist/fonts/type1/public
-/lm/lmmi10.pfb></usr/local/texlive/2020/texmf-dist/fonts/type1/public/lm/lmr10.
-pfb></usr/local/texlive/2020/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/l
-ocal/texlive/2020/texmf-dist/fonts/type1/public/lm/lmro10.pfb></usr/local/texli
-ve/2020/texmf-dist/fonts/type1/public/lm/lmssbx10.pfb></usr/local/texlive/2020/
-texmf-dist/fonts/type1/public/lm/lmsy10.pfb>
-Output written on testest.pdf (2 pages, 133041 bytes).
+ 107i,20n,131p,10104b,2223s stack positions out of 5000i,500n,10000p,200000b,80000s
+{/usr/local/texlive/2020/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/
+texlive/2020/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/local/texlive/20
+20/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texlive/2020/texmf-d
+ist/fonts/enc/dvips/lm/lm-rm.enc}</usr/local/texlive/2020/texmf-dist/fonts/type
+1/public/lm/lmbx10.pfb></usr/local/texlive/2020/texmf-dist/fonts/type1/public/l
+m/lmcsc10.pfb></usr/local/texlive/2020/texmf-dist/fonts/type1/public/lm/lmcsco1
+0.pfb></usr/local/texlive/2020/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></us
+r/local/texlive/2020/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/tex
+live/2020/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2020/te
+xmf-dist/fonts/type1/public/lm/lmro10.pfb></usr/local/texlive/2020/texmf-dist/f
+onts/type1/public/lm/lmro8.pfb></usr/local/texlive/2020/texmf-dist/fonts/type1/
+public/lm/lmsy10.pfb></usr/local/texlive/2020/texmf-dist/fonts/type1/public/lm/
+lmsy8.pfb>
+Output written on testest.pdf (3 pages, 174475 bytes).
 PDF statistics:
- 91 PDF objects out of 1000 (max. 8388607)
- 63 compressed objects within 1 object stream
+ 105 PDF objects out of 1000 (max. 8388607)
+ 72 compressed objects within 1 object stream
  9 named destinations out of 1000 (max. 500000)
- 125 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 123 words of extra memory for PDF output out of 10000 (max. 10000000)
 

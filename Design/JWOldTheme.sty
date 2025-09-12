@@ -4,52 +4,52 @@
 \RequirePackage[framemethod=TikZ]{mdframed}
 
 %BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Styles
-\mdfdefinestyle{envBoxBase}{
-	linecolor = \baseColor!80,
-	middlelinewidth = 2pt,
-	roundcorner=5pt,
-	backgroundcolor = \baseColor!5,
-	innertopmargin=0.2cm,
-	innerbottommargin=0.2cm,
-	frametitlebelowskip=0cm,
-	frametitleaboveskip=0cm,
-	innerleftmargin=\topskip,
-	innerrightmargin=\topskip,
-	frametitlebackgroundcolor=\baseColor!80,
-	frametitlefont=\color{white}\Large\bfseries,
-	nobreak=true
-}
-
-
-\tikzset{
-	warningsymbol/.style={
-		rectangle,
-		draw=\baseColor,
-		fill=white,
-		scale=1,
-		overlay}
-}
-
-\mdfdefinestyle{algoBox}{
-	linecolor = \baseColor!80,
-	%roundcorner=5pt,
-	backgroundcolor = \baseColor!5,
-	innertopmargin=10pt,
-	innerbottommargin=10pt,
-	frametitlebelowskip=0cm,
-	frametitleaboveskip=0cm,
-	innerleftmargin=\topskip,
-	innerrightmargin=\topskip,
-	topline=false,%
-	rightline=false,%
-	bottomline=false,%
-	linewidth = 6pt,
-	frametitlebackgroundcolor=\baseColor!80,
-	frametitlefont=\color{white}\Large\bfseries,
-	nobreak=false,
-	%	singleextra={\path let \p1=(P), \p2=(O) in ($(\x2,0)+0.5*(0,\y1)$) 
-	%		node[warningsymbol] {\danger};}
-}
+%\mdfdefinestyle{envBoxBase}{
+%	linecolor = \baseColor!80,
+%	middlelinewidth = 2pt,
+%	roundcorner=5pt,
+%	backgroundcolor = \baseColor!5,
+%	innertopmargin=0.2cm,
+%	innerbottommargin=0.2cm,
+%	frametitlebelowskip=0cm,
+%	frametitleaboveskip=0cm,
+%	innerleftmargin=\topskip,
+%	innerrightmargin=\topskip,
+%	frametitlebackgroundcolor=\baseColor!80,
+%	frametitlefont=\color{white}\Large\bfseries,
+%	nobreak=true
+%}
+%
+%
+%\tikzset{
+%	warningsymbol/.style={
+%		rectangle,
+%		draw=\baseColor,
+%		fill=white,
+%		scale=1,
+%		overlay}
+%}
+%
+%\mdfdefinestyle{algoBox}{
+%	linecolor = \baseColor!80,
+%	%roundcorner=5pt,
+%	backgroundcolor = \baseColor!5,
+%	innertopmargin=10pt,
+%	innerbottommargin=10pt,
+%	frametitlebelowskip=0cm,
+%	frametitleaboveskip=0cm,
+%	innerleftmargin=\topskip,
+%	innerrightmargin=\topskip,
+%	topline=false,%
+%	rightline=false,%
+%	bottomline=false,%
+%	linewidth = 6pt,
+%	frametitlebackgroundcolor=\baseColor!80,
+%	frametitlefont=\color{white}\Large\bfseries,
+%	nobreak=false,
+%	%	singleextra={\path let \p1=(P), \p2=(O) in ($(\x2,0)+0.5*(0,\y1)$) 
+%	%		node[warningsymbol] {\danger};}
+%}
 
 %END_FOLD
 
@@ -147,12 +147,12 @@
 %}
 %{-\baselineskip}
 %{\bfseries}{\normalfont}
-
+%
 %\titleformat{\subsection}[display]
 %{\huge\bfseries}
 %{
-	%	\subsectionbox{#1}
-	%}
+%		\subsectionbox{#1}
+%	}
 %{0pt}
 %{\bfseries}{\normalfont}
 
@@ -239,7 +239,7 @@
 
 
 
-%---------------------- kleng Iwwerschreft-Format
+%%---------------------- kleng Iwwerschreft-Format
 \newcommand{\stitle}[1]
 {\medskip
 	\noindent{\large\color{\scriptcolor}\bfseries #1}
@@ -248,7 +248,7 @@
 
 
 
-%---------------------- grouss Iwwerschreft-Format
+%%---------------------- grouss Iwwerschreft-Format
 %\newlength\netlength
 \newcommand{\btitle}[1]
 {\netlength=\textwidth
@@ -275,17 +275,17 @@
 	\end{tikzpicture}
 }
 
-
-
-%---------------------- Layout an de Rand berechnen
+%
+%
+%%---------------------- Layout an de Rand berechnen
 \newlength{\rand}
 \setlength{\rand}{.5\paperwidth}   % En halwen huelen dat een zum Schluss
 \addtolength{\rand}{-0mm}          % BCOR-Wert!!
 \addtolength{\rand}{-.5\textwidth} % de Rand vun enger S√§it huet.
 
 
-
-%---------------------- Headline/Footline
+%
+%%---------------------- Headline/Footline
 \setheadwidth{\textwidth}
 \setheadsepline{1pt}[\color{\scriptcolor}]
 
@@ -378,9 +378,39 @@
 
 
 
+%---------------------- Nummereirungen am Rand
+\newcommand{\gradstyle}[1]
+{\tikzstyle{boxex}=[left color=\scriptcolor,%
+	right color=white,%
+	thick,%
+	rectangle,%
+	inner sep=2pt]%
+	\raisebox{-2pt}%
+	{\begin{tikzpicture}%
+			\node[boxex] (box)%
+			{\begin{minipage}{.95\rand\color{\scriptcolor}}%
+					\hfill #1%
+				\end{minipage}%
+			};%
+		\end{tikzpicture}%
+	}%
+}
 
+\renewcommand*{\othersectionlevelsformat}[1]
+{\llap%
+	{\gradstyle%
+		{\csname the#1\endcsname}%
+	}
+}
 
+\renewcommand*{\thechapter}{\Roman{chapter}}
+\renewcommand*{\thesection}{\arabic{section}}
 
+%\addtokomafont{part}{\LARGE\normalfont\scshape\color{\scriptcolor}}
+%\addtokomafont{chapter}{\LARGE\normalfont\scshape\color{\scriptcolor}}
+\addtokomafont{section}{\Large\bfseries\color{\scriptcolor}}
+\addtokomafont{subsection}{\large\bfseries\color{\scriptcolor}}
+\addtokomafont{subsubsection}{\large\bfseries\color{\scriptcolor}}
 
 
 
