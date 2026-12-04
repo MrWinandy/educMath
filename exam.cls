@@ -2,8 +2,9 @@
 \ProvidesClass{exam}[2018/09/25 Devoir en classe]
 
 
-\def\leAuteur{Joe Theis}
-\date{SPECIFY DATE}
+\def\leAuteur{Jeff Winandy}
+\date{} % no date in the header unless one is given
+\def\laDate{\@date} % set by the date option or by \date{...}
 \def\laClasse{SPECIFY CLASS}
 \def\laSaison{\empty}
 \def\init{Jeff Winandy}
@@ -18,7 +19,7 @@
 \DeclareOptionX{logo}[LTC.png]{\def\logo{#1}}
 \DeclareOptionX{saison}[]{\def\laSaison{#1}}
 \DeclareOptionX{classe}[SPECIFY CLASS]{\def\laClasse{#1}}
-\DeclareOptionX{date}[SPECIFY date]{\def\date{#1}}
+\DeclareOptionX{date}[SPECIFY date]{\def\laDate{#1}}
 \DeclareOptionX{author}[Jeff Winandy]{\def\leAuteur{#1}}
 \DeclareOptionX{ca}{\def\caText{\ca}}
 \DeclareOptionX{cna}{\def\caText{\cna}}
@@ -28,7 +29,7 @@
 \DeclareOptionX{level}{\def\rattrapage{#1}}
 \ProcessOptionsX
 
-\LoadClass[14pt]{designBase} %a4paper; landscape
+\LoadClass{designBase} %a4paper; landscape
 
 
 \RequirePackage{lastpage}
@@ -184,7 +185,7 @@
 
 %\lehead{\llap{\thepage\enskip}{\color{\scriptcolor}\rule[-2mm]{1pt}{7mm}} \normalfont\bfseries \chaptertitle}
 \rehead{\laClasse}
-\ohead{\date}
+\ohead{\laDate}
 
 \setfootsepline{.5pt}[\color{\scriptcolor}]
 
@@ -273,8 +274,8 @@
 	\bigskip
 	{\bfseries\large Question \arabic{newtemp}} \hfill {
 		\begin{tikzpicture}[baseline=-0.1cm]
-		\node(p) at (0,-0.2) {\huge $ \frac{\Huge \  }{#2^{#1}} $};
-		\node[circle,draw,inner sep=0.2cm, label=](p) at (0,0) {\phantom{\huge $ \frac{\Huge \  }{#2^{#1}} $}};
+		\node(p) at (0,-0.2) {\huge $ \frac{\mbox{\Huge\ }}{#2^{#1}} $};
+		\node[circle,draw,inner sep=0.2cm, label=](p) at (0,0) {\phantom{\huge $ \frac{\mbox{\Huge\ }}{#2^{#1}} $}};
 		\end{tikzpicture}}\\[1.5ex]
 	
 	\totalpoints{#2}
@@ -294,8 +295,8 @@
 	\bigskip
 	{\bfseries\large Question \arabic{newtemp} #1} \hfill {
 		\begin{tikzpicture}[baseline=-0.1cm]
-		\node(p) at (0,-0.2) {\huge $ \frac{\Huge \  }{\number\expandafter\totvalue\expandafter{\currentCounter}} $};
-		\node[circle,draw,inner sep=0.2cm, label=](p) at (0,0) {\phantom{\huge $ \frac{\Huge \  }{\number\expandafter\totvalue\expandafter{\currentCounter}} $}};
+		\node(p) at (0,-0.2) {\huge $ \frac{\mbox{\Huge\ }}{\number\expandafter\totvalue\expandafter{\currentCounter}} $};
+		\node[circle,draw,inner sep=0.2cm, label=](p) at (0,0) {\phantom{\huge $ \frac{\mbox{\Huge\ }}{\number\expandafter\totvalue\expandafter{\currentCounter}} $}};
 		\end{tikzpicture}}\\[1.5ex]
 }{
 	\totalpoints{\number\expandafter\totvalue\expandafter{\currentCounter}}
@@ -324,8 +325,8 @@
 \newcommand{\SLBase}[2]{
 	\begin{center}
 		\textbf{#1 \begin{tikzpicture}[baseline=-0.1cm]
-			\node(p) at (0,-0.2) {\huge $ \frac{\Huge \  }{#2} $};
-			\node[circle,draw,inner sep=0.2cm, label=](p) at (0,0) {\phantom{\huge $ \frac{\Huge \  }{#2} $}};
+			\node(p) at (0,-0.2) {\huge $ \frac{\mbox{\Huge\ }}{#2} $};
+			\node[circle,draw,inner sep=0.2cm, label=](p) at (0,0) {\phantom{\huge $ \frac{\mbox{\Huge\ }}{#2} $}};
 			\end{tikzpicture} }
 	\end{center}
 	\totalpoints{#2}

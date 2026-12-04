@@ -3,7 +3,8 @@
 
 
 \def\leAuteur{Jeff Winandy}
-\date{SPECIFY DATE}
+\date{} % no date in the header unless one is given
+\def\laDate{\@date} % set by the date option or by \date{...}
 \def\laClasse{SPECIFY CLASS}
 \def\laSaison{\empty}
 \def\init{Jeff Winandy}
@@ -15,7 +16,7 @@
 \DeclareOptionX{logo}[LTL.png]{\def\logo{#1}}
 \DeclareOptionX{saison}[]{\def\laSaison{#1}}
 \DeclareOptionX{classe}[SPECIFY CLASS]{\def\laClasse{#1}}
-\DeclareOptionX{date}[SPECIFY date]{\def\date{#1}}
+\DeclareOptionX{date}[SPECIFY date]{\def\laDate{#1}}
 \DeclareOptionX{author}[Jeff Winandy]{\def\leAuteur{#1}}
 \DeclareOptionX{email}[jeff.winandy@education.lu]{\def\email{#1}}
 \DeclareOptionX{eleve}[SPECIFY PERSON]{\newcommand{\eleve}{#1}}
@@ -65,7 +66,7 @@
 
 %\lehead{\llap{\thepage\enskip}{\color{\scriptcolor}\rule[-2mm]{1pt}{7mm}} \normalfont\bfseries \chaptertitle}
 \rehead{\laClasse}
-\ohead{\date}
+\ohead{\laDate}
 
 \setfootsepline{.5pt}[\color{\scriptcolor}]
 
