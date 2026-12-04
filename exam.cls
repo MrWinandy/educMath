@@ -308,18 +308,18 @@
 \newcommand{\doublepoints}[2]{\marginnote{\normalsize $ \frac{\ }{#1} \quad \frac{\ }{#2} $} \totalQuestPoints{#1} \totalQuestPoints{#2}}
 \newcommand{\triplepoints}[3]{\marginnote{\normalsize $ \frac{\ }{#1} \ \frac{\ }{#2} \ \frac{\ }{#3} $} \totalQuestPoints{#1} \totalQuestPoints{#2} \totalQuestPoints{#3}}
 
-\NewTasksEnvironment[item-indent=5.5em,label-width=4em,label-align=left]{questionEnum}(2)
+\NewTasksEnvironment[item-indent=5.5em,label-width=4em,label-align=left,label=\alph*)]{questionEnum}(2)
 
 \newcommand{\addTwoStar}[1]{$ \star\star $\totalQuestPoints{#1}}
 \newcommand{\addThreeStar}[1]{$ \star\star\star $\totalQuestPoints{#1}}
 \newcommand{\addOneStar}[1]{$ \star $\totalQuestPoints{#1}}
 
-\newcommand{\oneStar}[1]{\framedPoints{#1} $ \phantom{\star\star}{\star} $\hfill \alph{task})}
-\newcommand{\twoStar}[1]{\framedPoints{#1} $ \phantom{\star}{\star\star} $\hfill \alph{task})}
-\newcommand{\threeStar}[1]{\framedPoints{#1} $ {\star}{\star\star} $\hfill \alph{task})}
+\newcommand{\oneStar}[1]{\framedPoints{#1} $ \phantom{\star\star}{\star} $\hfill \refstepcounter{task} \alph{task})}
+\newcommand{\twoStar}[1]{\framedPoints{#1} $ \phantom{\star}{\star\star} $\hfill  \refstepcounter{task}\alph{task})}
+\newcommand{\threeStar}[1]{\framedPoints{#1} $ {\star}{\star\star} $\hfill \refstepcounter{task} \alph{task})}
 \newcommand{\bonus}[1]{\framedPoints[false]{#1} \hfill $ \circledast $}
 
-\newcommand{\noStar}[1]{\framedPoints{#1} \hfill \alph{task})}
+\newcommand{\noStar}[1]{\framedPoints{#1} \hfill \refstepcounter{task} \alph{task})}
 
 \newcommand{\SLBase}[2]{
 	\begin{center}

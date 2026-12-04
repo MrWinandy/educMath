@@ -7,7 +7,7 @@
 \RequirePackage{lmodern}
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc}
-\RequirePackage[francais]{babel}
+%\RequirePackage[french]{babel}
 \RequirePackage{scrlayer-scrpage}
 \RequirePackage{color}
 \RequirePackage{graphicx}

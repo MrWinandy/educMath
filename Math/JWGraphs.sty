@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{/JWGraphs}
+\ProvidesPackage{JWGraphs}
 
 
 %BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Standard axis for graphing
@@ -115,8 +115,8 @@
 }
 \newcommand{\continuity}[2][]{
 	\pgfkeys{/JW/fcts/.cd,#1}
-	\edef\curColor{\pgfkeysvalueof{/JW/fcts/color}}
-	\draw[\curColor,fill=\curColor] #2 circle (0.1*\pgfkeysvalueof{/JW/fcts/scale});
+	\expandafter\colorlet\expandafter{curColor}{\pgfkeysvalueof{/JW/fcts/color}}
+	\draw[curColor,fill=curColor] #2 circle (0.1*\pgfkeysvalueof{/JW/fcts/scale});
 }
 
 %\newcommand{\repere}[2][]{
