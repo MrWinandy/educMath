@@ -100,7 +100,7 @@
 %BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Printing exercices grouped together
 \newcounter{exo}[chapter]
 \def\exoColor{royalblue}
-\tikzstyle{exosty}=[anchor=base,%
+\tikzset{exosty/.style={anchor=base,%
 rectangle,%
 rounded corners = 5pt,
 inner sep=2pt,%
@@ -109,7 +109,7 @@ bottom color=\exoColor!80,%
 top color=\exoColor!80,%
 minimum width=.75cm,
 minimum height=.5cm,
-]
+}}
 
 \newcommand{\kescht}[1]{\tikz[baseline]{\node[exosty] (exo) {\bfseries\textsf{#1}};}}
 

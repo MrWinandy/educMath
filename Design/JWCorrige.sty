@@ -1,0 +1,28 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{JWCorrige}[2026/12/04 Helpers for answer keys (corriges)]
+
+% Loaded by educMath. The commands are defined at \begin{document} with
+% \providecommand, so older files that still define them in their own
+% preamble keep compiling (their definition wins; it is the same one).
+%
+%   \sq{a}{text}      sub-question label in bold, "a) text", on a new line
+%   \pt{text}         short grey explanation pushed to the right margin
+%   \expl{text}       grey explanation as the tag of a displayed equation
+%   \cote{0.5}{...}   top-aligned minipage of the given fraction of \linewidth
+%   \abs{x}           absolute value / modulus |x| with growing bars
+
+\newcommand{\JWC@pt}[1]{\null\nobreak\hfill{\small\color{gray}(#1)}}
+\newcommand{\JWC@sq}[2]{\par\medskip\textbf{#1)}~#2}
+\newcommand{\JWC@expl}[1]{\tag*{\small\color{gray}(#1)}}
+\newcommand{\JWC@cote}[2]{\begin{minipage}[t]{#1\linewidth}\vspace{-\baselineskip}#2\end{minipage}}
+\newcommand{\JWC@abs}[1]{\left| #1 \right| }
+
+\AtBeginDocument{%
+	\providecommand{\pt}{\JWC@pt}%
+	\providecommand{\sq}{\JWC@sq}%
+	\providecommand{\expl}{\JWC@expl}%
+	\providecommand{\cote}{\JWC@cote}%
+	\providecommand{\abs}{\JWC@abs}%
+}
+
+\endinput

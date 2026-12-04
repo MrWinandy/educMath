@@ -1,0 +1,55 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{JWQuestionBank}[2026/11/27 Question bank: question / solution environments]
+
+% Usage:
+%   \usepackage{JWQuestionBank}            -> student copy (solutions hidden)
+%   \usepackage[corrige]{JWQuestionBank}   -> answer key (solutions shown)
+% The generator switches mode from the command line instead, by compiling with
+%   pdflatex -jobname=<name>_corrige "\def\qbcorrige{}\input{<name>.tex}"
+% so one .tex file gives both PDFs.
+
+\RequirePackage{environ}
+\RequirePackage[framemethod=TikZ]{mdframed}
+
+\newif\ifqbcorrige
+\DeclareOption{corrige}{\qbcorrigetrue}
+\ProcessOptions\relax
+\ifdefined\qbcorrige \qbcorrigetrue \fi
+
+\providecommand{\baseColor}{red}
+
+% Box style for solutions in the answer key
+\mdfdefinestyle{qbSolutionBox}{
+	linecolor = forestgreen!80,
+	linewidth = 1.5pt,
+	topline = false, rightline = false, bottomline = false,
+	backgroundcolor = forestgreen!5,
+	innertopmargin = 4pt, innerbottommargin = 6pt,
+	skipabove = 0.5\baselineskip,
+	nobreak = false
+}
+
+% The statement: printed in both modes.
+\newenvironment{question}{\ignorespaces}{\ignorespacesafterend}
+
+% The solution: discarded in the student copy, boxed in the answer key.
+\NewEnviron{solution}{%
+	\ifqbcorrige
+		\par
+		\begin{mdframed}[style=qbSolutionBox]
+			{\color{forestgreen!70!black}\bfseries Corrigé}\par\smallskip
+			\BODY
+		\end{mdframed}
+	\fi
+}
+
+% Banner printed under the title in the answer key only.
+\newcommand{\corrigeBanner}{%
+	\ifqbcorrige
+		\begin{center}
+			{\color{red!80!black}\Large\bfseries CORRIGÉ -- ne pas distribuer}
+		\end{center}
+	\fi
+}
+
+\endinput
