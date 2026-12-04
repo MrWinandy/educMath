@@ -1,1 +1,14 @@
 dnd
+
+# LaTeX build files
+*.aux
+*.auxlock
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.fls
+*.fdb_latexmk
+
+# macOS
+.DS_Store
