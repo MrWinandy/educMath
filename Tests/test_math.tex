@@ -1,0 +1,36 @@
+% Smoke test for the Math/ packages: graphs, intervals, fractions, algebra.
+\documentclass[classe = Test]{course}
+\usepackage{educMath}
+
+\begin{document}
+	\begin{repere}[xmin=-3, xmax=3, ymin=-2, ymax=4, width=6cm]
+		\addplot[blue, domain=-2:2] {x^2};
+		\discontinuity{(axis cs:1,1)}
+		\continuity[color=red]{(axis cs:0,0)}
+	\end{repere}
+
+	\begin{CFPlot}[xmax=5, ymax=110]
+		\addplot coordinates {(0,0) (2,40) (5,100)};
+	\end{CFPlot}
+
+	\closedInterval{$a$}{$b$} \openInterval{$a$}{$b$}
+	\leftOpenInterval{$a$}{$b$} \rightOpenInterval{$a$}{$b$}
+	\leftUnboundedInterval{$a$}{]} \rightUnboundedInterval{[}{$b$}
+	\graduatedAxis{-2}{2}
+
+	\fracPie{3}{8} \fracPieOutline{3}{8} \fracRectH{2}{5}
+	\fracRectV{2}{5} \fracRectTwoD{2,3}{4}
+
+	\equationBalance{$2x+1$}{$5$}
+	\pyramide{3}{1,2,3,4,5,6}
+
+	$\vect[AB]{1}{2}$ \quad $\vect{1}{2}{3}$ \quad $\lk x \rk$
+	\quad $\PGCD(4;6)$ \quad $\cis$ \quad $45\degre$
+
+	\begin{tikzpicture}
+		\tkzDefPoints{0/0/A, 4/0/B}
+		\tkzDrawSegment(A,B)
+		\tkzLabelPoints(A,B)
+		\draw[xkcd] (0,1) -- (4,1);
+	\end{tikzpicture}
+\end{document}

@@ -65,7 +65,6 @@
 \makeatother
 
 
-
 \newenvironment{repere}[1][]{
 	\setkeys{repere}{#1}
 	\begin{center}
@@ -119,22 +118,6 @@
 	\draw[curColor,fill=curColor] #2 circle (0.1*\pgfkeysvalueof{/JW/fcts/scale});
 }
 
-%\newcommand{\repere}[2][]{
-%	\setkeys{repere}{#1}
-%	\begin{axis}[
-%		unit vector ratio*=1 1 1,
-%		width = \myscale\textwidth,
-%		standardaxis2,
-%		xmin=\myxmin,
-%		ymin=\myymin,
-%		xmax=\myxmax,
-%		ymax=\myymax,
-%		xlabel=\myxlabel,
-%		ylabel=\myylabel,
-%		\myaddstyle]
-%		#2
-%	\end{axis}
-%}
 
 %END_FOLD
 

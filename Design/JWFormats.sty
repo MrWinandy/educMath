@@ -20,25 +20,6 @@
 {-\baselineskip}
 {\bfseries}{\normalfont}
 
-%\titleformat{\subsection}[display]
-%{\huge\bfseries}
-%{
-%	\subsectionbox{#1}
-%}
-%{0pt}
-%{\bfseries}{\normalfont}
-
-%\newcommand{\chapterbox}[1]{
-%	\def\chapIndent{2mm}
-%	\def\boxHeight{2cm}
-%	\begin{tikzpicture}[rounded corners,thick]
-%		\node (title) at (0,0) {\chaptername};
-%		\draw (title.west) --++(180:\chapIndent) --++(90:\boxHeight) --++(0:\textwidth) --++(-90:\boxHeight) -- (title.east);
-%		\node[anchor=west,fill=white,inner xsep=0pt,xshift=\chapIndent,draw,yshift=\boxHeight/2] (chapternumber) at (title.east) {\fontsize{110}{132} \selectfont \thechapter};
-%		\path let \p1 = (chapternumber.east) in
-%		node[anchor=west,text width = 0.8\textwidth - \x1](label) at (chapternumber.east) {\text{\Huge#1}};
-%	\end{tikzpicture}
-%}
 
 \newcommand{\chapterbox}[1]{
 	\def\chapIndent{-3mm}
@@ -117,25 +98,5 @@
 	\par%                                 Zeilenumbruch
 }
 %END_FOLD
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 

@@ -12,3 +12,8 @@ dnd
 
 # macOS
 .DS_Store
+Tests/*.pdf
+*.fdb_latexmk
+*.fls
+*.totc
+*.auxlock

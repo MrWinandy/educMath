@@ -13,7 +13,7 @@
 \setkeys{myFraxx}{color=black,opacity=30,scale=1,offset=0}
 
 % Fraction as Pie
-\newcommand{\fracPie}[3][1]{
+\newcommand{\fracPie}[3][]{
 	\setkeys{myFraxx}{#1}
 	\begin{tikzpicture}[rounded corners = 0pt]
 	\def\radius{\myFraxxscale*1cm}
@@ -27,7 +27,7 @@
 	\setkeys{myFraxx}{color=black,opacity=30,scale=1,offset=0}
 }
 
-\newcommand{\fracPieOutline}[3][1]{
+\newcommand{\fracPieOutline}[3][]{
 	\setkeys{myFraxx}{#1}
 	\begin{tikzpicture}[rounded corners = 0pt]
 		\def\radius{\myFraxxscale*1cm}
@@ -42,7 +42,7 @@
 }
 
 % Fraction as horizontal rectangle
-\newcommand{\fracRectH}[3][1]{
+\newcommand{\fracRectH}[3][]{
 	\setkeys{myFraxx}{#1}
 	\begin{tikzpicture}[rounded corners = 0pt]
 	\def\long{\myFraxxscale*3cm/#3}
@@ -57,7 +57,7 @@
 
 
 % Fraction as vertical rectangle
-\newcommand{\fracRectV}[3][1]{
+\newcommand{\fracRectV}[3][]{
 	\setkeys{myFraxx}{#1}
 	\begin{tikzpicture}[rounded corners = 0pt]
 	\def\long{\myFraxxscale*3cm/#3}
@@ -73,7 +73,7 @@
 
 % Fraction as 2D rectangle
 \newcounter{tmpcounter}
-\newcommand{\fracRectTwoD}[3][1]{
+\newcommand{\fracRectTwoD}[3][]{
 	\setkeys{myFraxx}{#1}
 	\begin{tikzpicture}[rounded corners = 0pt]
 	\def\long{\myFraxxscale*3cm/#3}

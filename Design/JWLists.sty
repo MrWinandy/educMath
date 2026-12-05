@@ -2,22 +2,6 @@
 \ProvidesPackage{JWLists}
 
 %BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Multi column lists
-%\newenvironment{multicolList}[3][]{
-%	\setlength{\columnseprule}{0pt}
-%	\def\colNum{#2}
-%	\def\envName{#3}
-%	\ifnum \colNum = 1
-%	\else
-%	\begin{multicols}{\colNum}
-%		\fi
-%		\begin{\envName}[#1]
-%		}{
-%		\end{\envName}
-%		\ifnum \colNum = 1
-%		\else
-%	\end{multicols}
-%	\fi
-%}
 
 \newenvironment{multicolList}[3][]{
 		\begin{tasks}[#1](#2)
@@ -37,14 +21,5 @@
 	\end{multicolList}
 }
 %END_FOLD
-
-
-
-
-
-
-
-
-
 
 

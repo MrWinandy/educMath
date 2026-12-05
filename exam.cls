@@ -21,7 +21,6 @@
 \RequirePackage{totcount}
 
 
-
 \newcommand{\ca}
 {\begin{center}\emph{Calculatrice autorisée, toutes les étapes de calcul doivent être explicitées!}\end{center}}
 
@@ -35,24 +34,6 @@
 \newcommand{\setSubtitle}[1]{\def\rattrapage{#1}}
 
 \setlength\parindent{0pt}
-
-%
-%\newcommand{\compTableau}{
-%	\begin{center}
-%		\setstretch{1}\setlength{\extrarowheight}{5pt}
-%		\footnotesize
-%		\begin{tabular}{|p{4.5cm}|*{6}{>{\centering\arraybackslash}m{1.9cm}|}}
-%			\hline
-%			\textbf{Compétence} & \textbf{non évalué} & \textbf{insuffisant}  & \textbf{satisfaisant}  &  \textbf{bien} & \textbf{très bien} \\ \hline \hline
-%			\textbf{Nombres et opérations / dépendance et variation} & & & & &  \\  \hline
-%			\textbf{Figures du plan\newline et de l'espace} & &  & & &  \\  \hline
-%			%\textbf{Données} & & & & &  \\  &  & & & \\  \hline
-%			%\textbf{Processus aléatoires} &&&&\\  &  &  & & \\  \hline
-%			\textbf{Résolution de problèmes / modéliser} & & & & & \\  \hline
-%			\textbf{Argumenter / \newline communiquer} & &&&&\\  \hline
-%		\end{tabular}
-%	\end{center}
-%}
 
 
 \newcommand{\compTableau}[5]{
@@ -91,42 +72,6 @@
 	\end{center}
 }
 
-%\newcommand{\compTableau}[5]{
-%	\begin{center}
-%		\setstretch{1}\setlength{\extrarowheight}{5pt}
-%		\footnotesize
-%		\begin{tabular}{|p{4.5cm}|m{1.7cm}||p{2.7cm}|m{1.7cm}|}
-%			\hline
-%			\textbf{Compétence} & \textbf{Évaluation} & \textbf{Compétence} & \textbf{Évaluation} \\
-%			\hline \hline
-%			\textbf{Nombres et opérations / dépendance et variation} & #1 & \textbf{Figures du plan\newline et de l'espace} & #2 \\
-%			\hline
-%			\textbf{Résolution de problèmes / modéliser} & #3 & \textbf{Argumenter /\newline communiquer} & #4 \\
-%			\hline
-%			\textbf{Processus aléatoires /\newline Données} & #5 &&\\
-%			\hline
-%		\end{tabular}\\
-%		{\tiny \textbf{Niveaux} : mauvais (M) ; insuffisant (I) ; satisfaisant (S) ; bien (B) ; très bien (TB) ; non évalué (NE)}
-%	\end{center}
-%}
-%
-%\newcommand{\compTableauSix}[4]{
-%	\begin{center}
-%		\setstretch{1}\setlength{\extrarowheight}{5pt}
-%		\footnotesize
-%		\begin{tabular}{|p{4.5cm}|m{1.7cm}||p{2.7cm}|m{1.7cm}|}
-%			\hline
-%			\textbf{Compétence} & \textbf{Évaluation} & \textbf{Compétence} & \textbf{Évaluation} \\
-%			\hline \hline
-%			\textbf{Nombres et opérations / dépendance et variation} & #1 & \textbf{Figures du plan\newline et de l'espace} & #2 \\
-%			\hline
-%			\textbf{Résolution de problèmes / modéliser} & #3 & \textbf{Argumenter /\newline communiquer} & #4 \\
-%			\hline
-%		\end{tabular}\\
-%		{\tiny \textbf{Niveaux} : mauvais (M) ; insuffisant (I) ; satisfaisant (S) ; bien (B) ; très bien (TB) ; non évalué (NE)}
-%	\end{center}
-%}
-
 
 \newcommand{\turnpage}{
 	\vfill 
@@ -137,15 +82,8 @@
 }
 
 
-
 \newtotcounter{totalpoints}
 \newcommand*{\totalpoints}[1]{\addtocounter{totalpoints}{#1}}
-
-
-
-
-
-
 
 
 %---------------------- Headline/Footline
@@ -204,21 +142,6 @@
 	\renewcommand{\arraystretch}{1}
 }
 
-%Kompetenzen
-\newcommand{\competences}{
-	\begin{center}
-		
-	\end{center}
-}
-
-
-%%Questions
-%\newcounter{temp}
-%\newcommand{\quest}[1] % Question environnement
-%{\refstepcounter{temp}
-%	\bigskip
-%	{\bfseries\large Question \arabic{temp}} \hfill {(#1 points)} \\[1.5ex] 
-%}
 
 %Questions
 \newcounter{newtemp}

@@ -3,9 +3,14 @@
 
 \RequirePackage{JWClassCommon} % defaults, shared options, \classe, \saison, footer
 
+% Defaults, used when the option is not given
+\def\email{jeff.winandy@education.lu}
+\def\place{Esch/Alzette}
+\def\chapitres{SPECIFY CHAPTERS}
+
 \JWDeclareCommonOptions{LTL.png}
 \DeclareOptionX{email}[jeff.winandy@education.lu]{\def\email{#1}}
-\DeclareOptionX{eleve}[SPECIFY PERSON]{\newcommand{\eleve}{#1}}
+\DeclareOptionX{eleve}[SPECIFY PERSON]{\def\eleve{#1}}
 \DeclareOptionX{place}[Esch/Alzette]{\def\place{#1}}
 \DeclareOptionX{chapitres}[SPECIFY CHAPTERS]{\def\chapitres{#1}}
 \ProcessOptionsX
@@ -18,11 +23,7 @@
 \RequirePackage{totcount}
 
 
-
-
 \setlength\parindent{0pt}
-
-
 
 
 \newcommand{\turnpage}{
@@ -119,9 +120,6 @@
 	\vfill
 	\begin{flushright}
 		\place, le \today
-		%\par \bigskip \bigskip \bigskip
-		%Frères Pierre\\
-		%\url{...@education.lu}
 	\end{flushright}
 	
 	\clearpage
@@ -202,15 +200,9 @@
 	
 	\vskip 1cm
 	En cas de problème éventuel, n’hésitez pas à nous contacter par Teams.\\ 
-%	(e-mail : \email)
-	%\vskip 20pt
-	%\vspace{0.5cm}
 	\vfill
 	\begin{flushright}
 		\place, le \today
-		%\par \bigskip \bigskip \bigskip
-		%Frères Pierre\\
-		%\url{...@education.lu}
 	\end{flushright}
 	
 	\clearpage
