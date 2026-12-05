@@ -1,0 +1,44 @@
+% Smoke test for the exam class: header options, \devoir, quest, points, stars.
+\documentclass[
+	classe = 5BIF,
+	date = 01.01.2027,
+	logo = LMA,
+	level = CA,
+	cna
+]{exam}
+\usepackage{educMath}
+
+\begin{document}
+	\devoir{1}{1}
+
+	\begin{quest}[(Sur cette feuille)]
+		Calculer.
+		\begin{questionEnum}(3)
+			\task[\noStar{1}] $2^3$
+			\task[\oneStar{2}] $\sqrt{16}$
+			\task[\twoStar{3}] $\lk -\dfrac{2}{3} \rk^2$
+			\task[\threeStar{2}] $10^{-2}$
+			\task[\bonus{1}] $0^0$ ?
+		\end{questionEnum}
+	\end{quest}
+
+	\begin{quest}
+		Texte\points{2}\\
+		Texte\doublepoints{1}{2}\\
+		Texte\triplepoints{1}{1}{1}
+		\begin{proptableau}[3cm]
+			\hline
+			$x$ & 1 & 2 & 3 & 4 & 5 \\ \hline
+			$y$ & & & & & \\ \hline
+		\end{proptableau}
+	\end{quest}
+
+	\newquest{4}
+
+	\SL{2}
+	\compTableauSix{S}{B}{TB}{NE}
+	\compTableau{S}{B}{TB}{NE}{I}
+	\entete{2027}{GIG}{II}{3 heures}
+	\turnpage
+	Fin.
+\end{document}

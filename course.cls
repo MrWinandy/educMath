@@ -3,17 +3,11 @@
 
 \RequirePackage{JWClassCommon} % defaults, shared options, \classe, \saison, footer
 
-\newif\if@oldtheme
-
 \JWDeclareCommonOptions{LMA.png}
-\DeclareOptionX{oldTheme}{\@oldthemetrue}
+\DeclareOptionX{oldTheme}{\ClassWarning{course}{Option oldTheme is no longer supported and is ignored}}
 \ProcessOptionsX
 
 \LoadClass{designBase} %a4paper; landscape
-
-%\RequirePackage{JWOldTheme}
-%
-%\if@oldtheme{\RequirePackage{JWOldTheme}}\else{}\fi
 
 \newcommand{\highlight}[1]{{\color{\baseColor!80!black} #1}}
 
