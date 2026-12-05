@@ -1,0 +1,44 @@
+% Exemple complet d'un devoir avec la classe educExam (documentation educMath).
+% Compiler 2 à 3 fois (ou avec latexmk) pour que les totaux des points soient justes.
+\documentclass[
+	classe = 5BIF,
+	date = 12.01.2027,
+	logo = LMA,
+	level = CA,
+	cna
+]{educExam}
+\usepackage{educMath}
+
+\begin{document}
+	\devoir{2}{1}
+
+	\begin{quest}[(Sur cette feuille)]
+		Calculer et donner le résultat sous forme d'une fraction irréductible.
+		\begin{questionEnum}(3)
+			\task[\noStar{1}] $\dfrac{2}{3}+\dfrac{1}{6}$
+			\task[\oneStar{2}] $\dfrac{5}{4}\cdot\dfrac{8}{15}$
+			\task[\twoStar{3}] $\lk \dfrac{3}{2} \rk^{-2}$
+			\task[\threeStar{3}] $\dfrac{2^5\cdot 3^2}{6^3}$
+			\task[\bonus{1}] $0{,}\overline{3}$
+		\end{questionEnum}
+	\end{quest}
+
+	\begin{quest}
+		Résoudre l'équation $3x-5=7$.\points{2}
+
+		\blankfield{2}
+
+		Vérifier la solution trouvée.\doublepoints{1}{1}
+	\end{quest}
+
+	\begin{quest}
+		Compléter le tableau de proportionnalité.\triplepoints{1}{1}{2}
+		\begin{proptableau}[3cm][4]
+			\hline
+			Masse (kg) & 2 & 5 & & 12 \\ \hline
+			Prix (\euro) & 7 & & 28 & \\ \hline
+		\end{proptableau}
+	\end{quest}
+
+	\SL{2}
+\end{document}

@@ -2,6 +2,8 @@
 
 LaTeX classes and packages for math courses, exams and answer keys (French, Luxembourg secondary school).
 
+**Documentation (French, with every command shown next to its output): [doc/educMath-doc.pdf](doc/educMath-doc.pdf).**
+
 ## Install
 
 Clone the repository and run `./install.sh`: it links the folder into your personal
@@ -21,8 +23,9 @@ Compile with **pdfLaTeX**. Exams need 2–3 runs for the point totals; `latexmk`
 | `educExam` | tests and exams | same, plus `ca` / `cna` (calculator note), `test` (title "Contrôle continu"), `level=CB\|CA` |
 | `TV` | travail de vacances | same, plus `eleve`, `email`, `place`, `chapitres` |
 
-All classes build on `designBase` (KOMA `scrbook`, A4, 11pt). `author` defaults to Jeff Winandy;
-write `author = {First Last}` with braces, or the space is lost. `logo` takes a file name
+All classes build on `designBase` (KOMA `scrbook`, A4, 11pt). `author` defaults to Jeff Winandy.
+LaTeX removes spaces from class options, even inside braces (`classe = {1re GIG}` gives "1reGIG"):
+for values with spaces use `\classe{…}`, `\saison{…}`, `\date{…}` or `\def\leAuteur{…}` in the preamble. `logo` takes a file name
 (`LMA`, `LTC`, `LGE`, `LTL`, `LTMA`, `LMRL`). Load `\usepackage{educMath}` after the class.
 
 ## Main commands
