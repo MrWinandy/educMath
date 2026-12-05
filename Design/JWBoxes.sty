@@ -80,34 +80,36 @@
 
 %BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Exercices Boxes formatting
 
-\newlength\netlength
+\RequirePackage{needspace}
+\tcbuselibrary{skins,breakable}
+
+% Exercise / solution / example boxes: rounded frame with the title
+% ("Exercice 3") sitting on the top-left edge. Built on tcolorbox so a long
+% box continues on the next page, and figures inside keep square corners.
+\tcbset{
+	JWexoBox/.style={
+		enhanced, breakable, lines before break=5,
+		colback=white, colframe=#1!80,
+		boxrule=2pt, arc=4pt, outer arc=5pt,
+		boxsep=0pt, left=10pt, right=10pt, top=10pt, bottom=10pt,
+		before skip=\glueexpr\topsep+10pt\relax, after skip=\glueexpr\topsep+7pt\relax,
+		fonttitle=\normalfont, coltitle=white,
+		attach boxed title to top left={xshift=10pt, yshift=-\tcboxedtitleheight/2},
+		boxed title style={colback=#1!80, colframe=#1!80, boxrule=0pt, arc=4pt,
+			boxsep=0pt, left=.3333em, right=.3333em, top=.3333em, bottom=.3333em},
+	}
+}
 
 \newcommand{\JWAddNewExoStyle}[4]{
 	\newcounter{#1}[chapter]
-	\newcommand{#4}[1]{
-		\def\baseColor{#3}
-		\refstepcounter{#1}
-		\def\myInnerSep{10pt}
-		\def\myLinewidth{2pt}
-		\setlength{\netlength}{\textwidth}  % Net length is textwidth without the inner separation on both sides
-		\addtolength{\netlength}{-\myInnerSep}
-		\addtolength{\netlength}{-\myLinewidth}
-		\addtolength{\netlength}{-\myInnerSep}
-		\addtolength{\netlength}{-\myLinewidth}
-		\noindent%
-		\begin{center}
-			\begin{tikzpicture}
-			\draw node[draw=\baseColor!80, rounded corners, inner sep=\myInnerSep,line width=\myLinewidth] (exobox)  %Border
-				{\begin{minipage}{\netlength}
-					\settasks{before-skip=2\baselineskip,after-skip=\baselineskip}
-					%\tikzset{every picture/.style={rounded corners=0}}
-					 \medskip ##1
-					\end{minipage}
-				};
-			\node at (exobox.north west) [xshift=\myInnerSep, anchor=west, fill=\baseColor!80, text=white, rounded corners]{#2 \arabic{#1}}; %Title
-			\end{tikzpicture}
-		\end{center}}
-			
+	\newcommand{#4}[1]{%
+		\def\baseColor{#3}%
+		\refstepcounter{#1}%
+		\par\Needspace{5\baselineskip}% no box start alone at the bottom of a page
+		\begin{tcolorbox}[JWexoBox=#3, title={#2 \arabic{#1}}]
+			\settasks{before-skip=\bigskipamount,after-skip=\medskipamount}%
+			\medskip ##1
+		\end{tcolorbox}\par}
 }
 
 

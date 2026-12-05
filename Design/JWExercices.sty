@@ -22,6 +22,15 @@
 
 %BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Types of exercices
 \newcommand{\printExoBase}[5][1]{
+	\def\temp{#5} % Needed to be able to check if the argument is empty
+	\ifdim#1pt>0.99pt\ifx\temp\empty
+		% A single full-width box: no minipage around it, so it can break across pages
+		#2{#4}
+	\else\printExoBaseTwo[#1]{#2}{#3}{#4}{#5}\fi
+	\else\printExoBaseTwo[#1]{#2}{#3}{#4}{#5}\fi
+}
+
+\newcommand{\printExoBaseTwo}[5][1]{
 	\begin{center}
 		\begin{minipage}{#1\columnwidth}
 			#2{#4}
