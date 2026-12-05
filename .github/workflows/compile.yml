@@ -30,8 +30,15 @@ jobs:
             fi
           done
           exit $fail
+      - name: Compile the documentation
+        if: always()
+        env:
+          TEXINPUTS: "${{ github.workspace }}//:"
+        run: doc/build.sh || { grep -A5 '^!' doc/*.log doc/exemples/*.log | head -40; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: test-pdfs
-          path: Tests/*.pdf
+          path: |
+            Tests/*.pdf
+            doc/educMath-doc.pdf

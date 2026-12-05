@@ -100,7 +100,7 @@
 	
 	\noindent \textbf{Remarques :}
 	\begin{enumerate}[label={\arabic*)}] 
-		\item Le dossier avec les questions (exercices) compte \pageref{lastpage} pages.
+		\item Le dossier avec les questions (exercices) compte \pageref{LastPage} pages.
 		\item Les réponses aux questions proposées sont à noter sous forme manuscrite et avec le plus grand soin dans un cahier ou un classeur de format DIN A4.
 		\item L'ordre des questions doit être respecté.
 		\item Tous les raisonnements doivent être bien expliqués et toutes les étapes intermédiaires sont à noter! Lors d'un calcul plus long, il ne suffit pas de marquer le résultat final qui aurait pu être trouvé  à l'aide de la calculatrice.
@@ -185,7 +185,7 @@
 	
 	\noindent \textbf{Remarques :}
 	\begin{enumerate}[label={\arabic*)}] 
-		\item Le dossier avec les questions (exercices) compte \pageref{lastpage} pages et porte sur les sujets de MATHE1 et MATHE2.
+		\item Le dossier avec les questions (exercices) compte \pageref{LastPage} pages et porte sur les sujets de MATHE1 et MATHE2.
 		\item Les réponses aux questions proposées sont à noter sous forme manuscrite et avec le plus grand soin dans un cahier ou un classeur de format DIN A4.
 		\item L'ordre des questions doit être respecté.
 		\item Tous les raisonnements doivent être bien expliqués et toutes les étapes intermédiaires sont à noter! Lors d'un calcul plus long, il ne suffit pas de marquer le résultat final qui aurait pu être trouvé  à l'aide de la calculatrice.

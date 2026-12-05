@@ -1,0 +1,1044 @@
+% Documentation du paquet educMath.
+% Compiler avec pdfLaTeX depuis le dossier doc/ (2 à 3 passages, ou latexmk) :
+%     ./build.sh            (compile aussi les exemples complets de doc/exemples/)
+% La documentation est écrite avec le paquet lui-même : chaque exemple montre
+% le code, puis le résultat obtenu par ce même code.
+\documentclass{educExam}
+\usepackage{educMath}
+\classe{educMath -- Documentation}
+\date{Décembre 2026}
+\usepackage[corrige]{JWQuestionBank}
+\usepackage{fancyvrb}
+\usepackage{needspace}
+
+% Le texte de la documentation est un peu plus aéré qu'un devoir
+\setlength{\parskip}{.4\baselineskip}
+\providecommand{\highlight}[1]{{\color{\baseColor!80!black} #1}} % vient de la classe course
+
+% Les boîtes de théorèmes écrivent une ligne dans la table des matières :
+% on ne garde que chapitres et sections.
+\makeatletter
+\renewcommand{\l@subsection}[2]{}
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Code + résultat
+\fvset{fontsize=\small, tabsize=4, obeytabs}
+\tcbset{codestyle/.style={colback=gray!6, colframe=gray!50,
+	boxrule=.5pt, arc=2pt, left=4pt, right=4pt, top=1pt, bottom=1pt}}
+\newcommand{\montreCode}{\begin{tcolorbox}[codestyle]\VerbatimInput{\jobname.exa}\end{tcolorbox}}
+\newcommand{\resultat}{{\small\color{gray}\textit{Résultat :}}\par\nopagebreak}
+
+% \begin{exemple} ... \end{exemple} : le code, puis son résultat en dessous
+\newenvironment{exemple}{\VerbatimOut{\jobname.exa}}{\endVerbatimOut
+	\par\Needspace{8\baselineskip}\montreCode\nopagebreak
+	\resultat
+	\begingroup\input{\jobname.exa}\endgroup\par
+	\noindent{\color{gray!40}\rule{\linewidth}{.4pt}}\par}
+
+% \begin{exempleCote}{0.5} ... \end{exempleCote} : le code à gauche (fraction
+% de la largeur donnée), le résultat à droite
+\newenvironment{exempleCote}[1]{\def\largeurCode{#1}\VerbatimOut{\jobname.exa}}{\endVerbatimOut
+	\par\Needspace{5\baselineskip}\noindent
+	\begin{minipage}[t]{\largeurCode\linewidth}\vspace{0pt}\montreCode\end{minipage}\hfill
+	\begin{minipage}[t]{\dimexpr .96\linewidth-\largeurCode\linewidth\relax}\vspace{0pt}%
+		\begingroup\input{\jobname.exa}\endgroup\end{minipage}\par\medskip}
+
+% Code seul (non exécuté)
+\DefineVerbatimEnvironment{code}{Verbatim}{frame=single, rulecolor=\color{gray!50}, framesep=6pt}
+
+% Petites aides typographiques
+\newcommand{\sousTitre}[1]{\par\medskip{\large\bfseries #1}\par\nopagebreak}
+\newcommand{\cmd}[1]{\texttt{\textbackslash #1}}
+\newcommand{\env}[1]{\texttt{#1}}
+\newcommand{\argu}[1]{\texttt{\{}\textit{#1}\texttt{\}}}
+\newcommand{\opt}[1]{\texttt{[}\textit{#1}\texttt{]}}
+\newcommand{\fichier}[1]{\texttt{#1}}
+\newcommand{\attention}[1]{\begin{tcolorbox}[colback=orange!8, colframe=orange!70!black,
+	boxrule=.6pt, arc=2pt, left=6pt, right=6pt, top=3pt, bottom=3pt]\small\textbf{Attention :} #1\end{tcolorbox}}
+\newcommand{\astuce}[1]{\begin{tcolorbox}[colback=forestgreen!6, colframe=forestgreen!70!black,
+	boxrule=.6pt, arc=2pt, left=6pt, right=6pt, top=3pt, bottom=3pt]\small\textbf{Astuce :} #1\end{tcolorbox}}
+
+% Page d'un exemple complet, réduite et encadrée
+\newcommand{\pageExemple}[3][1]{\begin{center}\fcolorbox{gray!50}{white}{%
+	\includegraphics[page=#1, width=#2\linewidth]{exemples/#3}}\end{center}}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Titre
+\begin{titlepage}
+	\centering
+	\vspace*{3cm}
+	{\fontsize{50}{60}\selectfont\bfseries educMath\par}
+	\vspace{.8cm}
+	{\LARGE Classes et commandes \LaTeX{} pour les cours,\\[.3em] devoirs et corrigés de mathématiques\par}
+	\vspace{1.5cm}
+	{\Large Documentation\par}
+	\vspace{2cm}
+	\begin{minipage}{.85\linewidth}
+		\begin{multicols}{3}
+			\begin{defn}[] Cours \end{defn}
+			\columnbreak
+			\exoBox{Devoirs}
+			\columnbreak
+			\solBox{Corrigés}
+		\end{multicols}
+	\end{minipage}
+	\vfill
+	{\large Jeff Winandy\par}
+	\vspace{.3cm}
+	{\large Décembre 2026\par}
+	\vspace{.3cm}
+	{\small\texttt{github.com/MrWinandy/educMath}\par}
+\end{titlepage}
+\setcounter{definitionEnv}{0}
+\setcounter{exercicesEnv}{0}
+\setcounter{solutionsEnv}{0}
+
+\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Prise en main
+\chapter{Prise en main}
+
+\section{Installation}
+
+Le paquet est un dossier qu'il suffit de rendre visible pour \TeX{}. Depuis le
+dossier cloné :
+\begin{code}
+./install.sh            # lien dans votre arbre personnel (TEXMFHOME)
+sudo ./install.sh local # arbre de la machine (TEXMFLOCAL), puis mktexlsr
+\end{code}
+Un \fichier{git pull} met ensuite le paquet à jour. Si vous copiez les fichiers
+vous-même dans \fichier{texmf-local}, lancez \fichier{sudo mktexlsr} après avoir
+ajouté ou renommé un fichier. Sans installation, on peut aussi indiquer le
+dossier à la compilation : \fichier{TEXINPUTS=/chemin/vers/educMath//: pdflatex fichier.tex}.
+
+\section{Compilation}
+
+\begin{itemize}
+	\item Compiler avec \textbf{pdfLaTeX}.
+	\item Les devoirs (classe \env{educExam}) comptent les points avec \fichier{totcount} :
+	il faut \textbf{2 à 3 passages} pour que les totaux dans les cercles soient justes.
+	\fichier{latexmk} s'en charge avec le fichier \fichier{.latexmkrc} du dépôt
+	(à copier dans \fichier{\textasciitilde/.latexmkrc}).
+	\item Les fichiers \fichier{Tests/test\_*.tex} sont compilés sur GitHub à chaque
+	\fichier{push} : si un test échoue, une commande du paquet est cassée.
+\end{itemize}
+
+\section{Un premier document}
+
+Chaque document charge une des trois classes, puis le paquet \env{educMath}.
+
+\begin{code}
+\documentclass[classe = 2BIF, saison = 2026/2027, logo = LMA]{course}
+\usepackage{educMath}
+\classe{educMath -- Documentation}
+\date{Décembre 2026}
+\begin{document}
+	\chapter{Fonctions}
+	...
+\end{document}
+\end{code}
+
+\begin{center}
+	\begin{tabular}{lll}
+		\textbf{Classe} & \textbf{Pour} & \textbf{Voir} \\ \hline
+		\env{course}   & cours, fiches d'exercices & chapitre \ref{ch:cours} \\
+		\env{educExam} & devoirs, contrôles, examens & chapitre \ref{ch:devoirs} \\
+		\env{TV}       & travail de vacances & chapitre \ref{ch:tv} \\
+	\end{tabular}
+\end{center}
+
+\attention{l'ancienne classe \env{exam} existe encore, mais affiche un
+avertissement : écrivez \cmd{documentclass\{educExam\}}. Le nom \env{exam} est
+celui d'une classe connue de CTAN, que l'ancien nom cachait.}
+
+\section{Options communes aux classes}
+
+Toutes les classes reposent sur \fichier{designBase} (\env{scrbook} de KOMA-Script,
+A4, 11\,pt, recto seul) et acceptent les options suivantes.
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{>{\ttfamily}l p{9.5cm}}
+		\textrm{\textbf{Option}} & \textbf{Effet} \\ \hline
+		classe = 5BIF & classe affichée en haut à gauche (aussi \cmd{classe\{5BIF\}} dans le préambule) \\
+		saison = 2026/2027 & texte au milieu du pied de page (\env{course}) ; aussi \cmd{saison\{…\}} \\
+		date = 12.01.2027 & date en haut à droite (\env{educExam}, \env{TV}) \\
+		author = Winandy & nom en bas à gauche ; par défaut Jeff Winandy (espaces : voir ci-dessous) \\
+		logo = LMA & logo en bas à droite : \texttt{LMA}, \texttt{LTC}, \texttt{LGE}, \texttt{LTL}, \texttt{LTMA}, \texttt{LMRL} ; \texttt{logo} sans valeur donne le logo par défaut de la classe \\
+	\end{tabular}
+\end{center}
+
+\attention{\LaTeX{} enlève les espaces des options de classe, même entre accolades :
+\texttt{classe = \{1re GIG\}} donne « 1reGIG ». Pour une valeur avec des espaces, utilisez
+plutôt, dans le préambule (après \cmd{documentclass}) : \cmd{classe\{1re GIG\}},
+\cmd{saison\{Année scolaire 2026/2027\}}, \cmd{date\{12 janvier 2027\}} ou, pour l'auteur,
+\cmd{def\textbackslash leAuteur\{Prénom Nom\}}.}
+
+\section{Ce que le paquet règle pour vous}
+
+\begin{itemize}
+	\item \textbf{Langue :} \env{babel} en français, avec \texttt{shorthands=off}
+	(nécessaire pour \env{tkz-euclide}). Conséquence : \LaTeX{} n'ajoute \emph{pas}
+	d'espace avant \texttt{: ; ! ?}. Tapez l'espace vous-même : \texttt{Calculer :}.
+	\item \textbf{Virgule décimale :} \env{icomma} est chargé, donc \texttt{\$3,14\$} donne
+	$3,14$ sans espace parasite ; \cmd{num\{3.14\}} de \env{siunitx} donne \num{3.14}.
+	\item \textbf{Inégalités :} \cmd{leq} et \cmd{geq} donnent les symboles français $\leq$ et $\geq$.
+	\item \textbf{Racine :} la barre de \cmd{sqrt} se termine par un petit crochet : $\sqrt{2}$, $\sqrt[3]{x+1}$.
+	\item \textbf{Paquets chargés :} \env{amsmath}, \env{amssymb}, \env{mathtools},
+	\env{siunitx}, \env{systeme}, \env{tikz}, \env{pgfplots} (compat 1.18), \env{tkz-euclide},
+	\env{tkz-tab}, \env{tcolorbox}, \env{mdframed}, \env{tasks}, \env{enumitem},
+	\env{multicol}, \env{tabularx}, \env{multirow}, \env{xcolor}, \env{eurosym}, \env{stmaryrd}, \env{mathrsfs}\dots{}
+	Inutile de les recharger.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Cours
+\chapter{La classe course}\label{ch:cours}
+
+\section{Mise en page}
+
+La classe \env{course} met la classe en haut à gauche, le chapitre au milieu et le
+numéro de page à droite ; en bas : l'auteur, la saison et le logo. Les chapitres et
+sections ont le style encadré de cette documentation. Voici une page produite par
+le fichier \fichier{doc/exemples/educMath-doc-cours.tex} :
+
+\pageExemple{.55}{educMath-doc-cours.pdf}
+
+\section{Mettre en évidence}
+
+\begin{exempleCote}{.5}
+Une \highlight{fonction} associe
+à $x$ son \highlight{image}.
+\end{exempleCote}
+
+\cmd{highlight\{texte\}} colore le texte dans la couleur de la boîte où il se trouve
+(rouge par défaut, vert dans une propriété\dots). Il est défini par la classe \env{course}.
+
+\section{Boîtes de théorèmes}
+
+Les environnements suivants ont tous un titre facultatif entre crochets. Ils sont
+numérotés et ajoutent une ligne à la table des matières. Ils ne se coupent pas
+d'une page à l'autre (sauf les trois derniers).
+
+\begin{exemple}
+\begin{defn}[Puissance]
+Pour $a\in\R$ et $n\in\N^*$ : $a^n = \underbrace{a\cdot a\cdots a}_{n \text{ facteurs}}$.
+\end{defn}
+\begin{prop}[Produit de puissances]
+$a^m\cdot a^n = a^{m+n}$
+\end{prop}
+\begin{thm}[Pythagore]
+Le triangle $ABC$ est rectangle en $C$ \highlight{si et seulement si} $a^2+b^2=c^2$.
+\end{thm}
+\end{exemple}
+
+\begin{exemple}
+\begin{rappel}[Fractions]
+$\dfrac{a}{b}+\dfrac{c}{d} = \dfrac{ad+bc}{bd}$
+\end{rappel}
+\begin{activite}[Découverte]
+Compléter le tableau, puis formuler une conjecture.
+\end{activite}
+\begin{station}[1]
+Travail en groupe : poste n°1.
+\end{station}
+\begin{checkpoint}[]
+Je sais calculer avec des puissances.
+\end{checkpoint}
+\end{exemple}
+
+Les trois boîtes suivantes ont une simple barre à gauche et peuvent se couper
+d'une page à l'autre :
+
+\begin{exemple}
+\begin{algo}[Résoudre une équation]
+1. Développer. 2. Regrouper les termes en $x$. 3. Diviser.
+\end{algo}
+\begin{retenir}[]
+On ne divise jamais par $0$.
+\end{retenir}
+\begin{regle}[des signes]
+$(-)\cdot(-) = (+)$
+\end{regle}
+\end{exemple}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{lll}
+		\textbf{Environnement} & \textbf{Titre affiché} & \textbf{Couleur} \\ \hline
+		\env{defn} & Définition & \texttt{indianred} \\
+		\env{prop} & Propriété & \texttt{forestgreen} \\
+		\env{thm} & Théorème & \texttt{orangered} \\
+		\env{rappel} & Rappel & \texttt{turquoise} \\
+		\env{activite} & Activité & \texttt{chocolate} \\
+		\env{station} & Station & \texttt{black} \\
+		\env{checkpoint} & Checkpoint & \texttt{forestgreen} \\
+		\env{algo} & Algorithme & \texttt{blue} \\
+		\env{retenir} & À retenir & \texttt{turquoise} \\
+		\env{regle} & Règle & \texttt{violet} \\
+	\end{tabular}
+\end{center}
+
+\astuce{les boîtes sont numérotées à travers tout le document. Pour repartir d'un
+autre numéro : \cmd{setcounter\{definitionEnv\}\{0\}} (compteurs \texttt{propEnv},
+\texttt{thmEnv}, \texttt{rappelEnv}, \texttt{activityEnv}, \texttt{stationEnv},
+\texttt{checkpointenv}, \texttt{algoEnv}, \texttt{retenirEnv}, \texttt{regleEnv}).}
+
+\sousTitre{Créer sa propre boîte}
+
+\cmd{JWAddNewTheoremStyle\{compteur\}\{Titre\}\{couleur\}\{nom\}\{style\}} crée un
+nouvel environnement \env{nom}. Le style est \texttt{envBoxBase} (boîte pleine) ou
+\texttt{algoBox} (barre à gauche). À mettre dans le préambule :
+
+\JWAddNewTheoremStyle{remarqueEnv}{Remarque}{slateblue}{remarque}{envBoxBase}
+\begin{code}
+\JWAddNewTheoremStyle{remarqueEnv}{Remarque}{slateblue}{remarque}{envBoxBase}
+\end{code}
+\begin{exemple}
+\begin{remarque}[]
+$0$ n'a pas d'inverse.
+\end{remarque}
+\end{exemple}
+
+\section{Couleurs}
+
+Les couleurs suivantes sont définies par le paquet et utilisables partout, par exemple
+\cmd{color\{royalblue\}} ou \texttt{fill=forestgreen!20} dans TikZ.
+
+\newcommand{\nuance}[1]{\tikz[baseline=-2pt]\fill[#1, rounded corners=1pt] (0,-.15) rectangle (.6,.25);~\texttt{\small #1}}
+\begin{multicols}{4}\raggedright
+\nuance{navy}\\ \nuance{royalblue}\\ \nuance{steelblue}\\ \nuance{skyblue}\\ \nuance{slateblue}\\
+\nuance{darkslateblue}\\ \nuance{blueviolet}\\ \nuance{darkcyan}\\ \nuance{turquoise}\\ \nuance{webblue}\\
+\nuance{webgreen}\\ \nuance{palegreen}\\ \nuance{limegreen}\\ \nuance{medseagreen}\\ \nuance{forestgreen}\\
+\nuance{darkgreen}\\ \nuance{olivedrab}\\ \nuance{darkolivegreen}\\ \nuance{junebud}\\ \nuance{orangered}\\
+\nuance{darkorange}\\ \nuance{chromeyellow}\\ \nuance{gold}\\ \nuance{arylideyellow}\\ \nuance{darkgoldenrod}\\
+\nuance{brass}\\ \nuance{ochre}\\ \nuance{sienna}\\ \nuance{chocolate}\\ \nuance{brown}\\
+\nuance{indianred}\\ \nuance{newdarkred}\\ \nuance{darkred}\\ \nuance{firebrick}\\ \nuance{webred}\\
+\nuance{amethyst}\\ \nuance{lightslategray}\\ \nuance{darkslategray}\\ \nuance{gro}
+\end{multicols}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Exercices
+\chapter{Exercices et exemples}\label{ch:exercices}
+
+Ces commandes marchent dans toutes les classes. Les boîtes peuvent se couper d'une
+page à l'autre ; une boîte ne commence jamais seule en bas d'une page. Leurs
+numéros repartent de 1 à chaque chapitre.
+
+\section{Les boîtes simples}
+
+\begin{exemple}
+\exoBox{Calculer $2^3\cdot 2^4$.}
+\solBox{$2^3\cdot 2^4 = 2^{3+4} = 2^7 = 128$}
+\addexemple{$3^2 = 3\cdot 3 = 9$}
+\addobservation{Le résultat est toujours positif.}
+\end{exemple}
+
+\cmd{exoBox}, \cmd{solBox}, \cmd{addexemple} (ou \cmd{exempleBox}) et \cmd{addobservation}
+(ou \cmd{obsBox}) ont chacun leur propre compteur. Pour faire correspondre le numéro
+d'une solution à celui d'un exercice d'une feuille (par exemple « Solution 32 ») :
+\cmd{setcounter\{solutionsEnv\}\{31\}} avant la première boîte.
+
+\astuce{dans une boîte, une figure TikZ garde des coins carrés. Les listes
+\env{tasks} (\env{multicolEnum}, \env{questionEnum}) y fonctionnent normalement.}
+
+\section{Exercice et solution côte à côte}
+
+Les commandes \cmd{addexo…} affichent l'exercice et \textbf{retiennent} l'énoncé
+et la solution, pour les réimprimer plus loin (section \ref{sec:collecte}). Les
+numéros d'exercice et de solution restent alignés.
+
+\begin{exemple}
+\addexoInline{Développer $(x+2)^2$.}{$x^2+4x+4$}
+\end{exemple}
+
+\begin{exemple}
+\addexoInlineVertical{Développer $(x-3)^2$.}{$x^2-6x+9$}
+\end{exemple}
+
+\begin{exemple}
+\addexoInlineNoSol{Factoriser $x^2-9$.}
+\addexoInlineDouble{Calculer $5^0$.}{Calculer $0^5$.}
+\end{exemple}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{>{\ttfamily}l p{9cm}}
+		\textrm{\textbf{Commande}} & \textbf{Affiche} \\ \hline
+		\textbackslash addexoInline\{exo\}\{sol\} & exercice et solution côte à côte \\
+		\textbackslash addexoInlineVertical\{exo\}\{sol\} & exercice et solution l'un sous l'autre, pleine largeur \\
+		\textbackslash addexoInlineNoSol\{exo\} & l'exercice seul, pleine largeur \\
+		\textbackslash addexoInlineDouble\{exo1\}\{exo2\} & deux exercices côte à côte \\
+		\textbackslash addexoCB\{exo\}\{sol\} & l'exercice seul (cours de base) ; la solution est retenue \\
+		\textbackslash addexoCA\{exo\}\{sol\} & idem, précédé de « \textbf{CA:} » (cours avancé) \\
+		\textbackslash addexo\{exo\}\{sol\} & seulement une étiquette « Exercice n » ; l'énoncé est imprimé plus tard \\
+		\textbackslash addexoNoMark\{exo\}\{sol\} & rien ; énoncé et solution sont retenus pour plus tard \\
+	\end{tabular}
+\end{center}
+
+\begin{exemple}
+\addexoCA{Résoudre $x^2=2$.}{$x=\pm\sqrt{2}$}
+\addexo{Calculer $\sqrt{49}$.}{$7$}
+\end{exemple}
+
+\section{Exercices et solutions regroupés}\label{sec:collecte}
+
+\cmd{printExoswithBreaksAfter} imprime sur deux colonnes tous les exercices
+retenus depuis le dernier \cmd{resetexos} ; \cmd{printSolswithBreaksAfter} fait de
+même pour les solutions. L'argument facultatif donne les numéros après lesquels
+on passe à la colonne suivante, par exemple \opt{3} ou \opt{3,7}.
+
+\begin{exemple}
+\resetexos
+\addexoNoMark{Calculer $2^5$.}{$32$}
+\addexoNoMark{Calculer $(-1)^7$.}{$-1$}
+\addexoNoMark{Calculer $10^{-2}$.}{$0{,}01$}
+\printExoswithBreaksAfter[2]
+\printSolswithBreaksAfter
+\end{exemple}
+
+\section{Étiquettes}
+
+\begin{exempleCote}{.5}
+\exoMark
+\end{exempleCote}
+\begin{exempleCote}{.5}
+\kescht{12} \kescht{A}
+\end{exempleCote}
+
+\cmd{exoMark} augmente le compteur des exercices et affiche son étiquette ; \cmd{kescht\{texte\}}
+affiche une pastille avec le texte donné ; \cmd{exo} affiche la pastille numérotée
+suivante (utilisée par les listes regroupées).
+
+\sousTitre{Créer son propre type de boîte}
+
+\cmd{JWAddNewExoStyle\{compteur\}\{Titre\}\{couleur\}\{\textbackslash commande\}}, dans le préambule :
+
+\JWAddNewExoStyle{defiEnv}{Défi}{firebrick}{\defiBox}
+\begin{code}
+\JWAddNewExoStyle{defiEnv}{Défi}{firebrick}{\defiBox}
+\end{code}
+\begin{exemple}
+\defiBox{Trouver le plus petit entier $n$ tel que $2^n > 1000$.}
+\end{exemple}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Listes
+\chapter{Listes et zones de réponse}
+
+\section{Listes en colonnes}
+
+\env{multicolEnum}\opt{n} numérote en \texttt{a)}, \texttt{b)}, \dots{} sur $n$
+colonnes (2 par défaut) ; \env{multicolItem}\opt{n} met des puces. Chaque élément
+commence par \cmd{task} (paquet \env{tasks}), pas par \cmd{item}.
+
+\begin{exemple}
+\begin{multicolEnum}[3]
+\task $2^3$
+\task $(-2)^3$
+\task $-2^3$
+\task $2^{-3}$
+\task $\lk\dfrac{1}{2}\rk^3$
+\end{multicolEnum}
+\begin{multicolItem}[2]
+\task carré
+\task losange
+\end{multicolItem}
+\end{exemple}
+
+\astuce{\cmd{task*} fait prendre toute la largeur à un élément ; \cmd{task*(2)} deux colonnes.}
+
+\section{Zones de réponse}
+
+\begin{exemple}
+Résultat : \blank{3} \qquad $x=$ \blankspace \qquad $y=$ \midblank{2} \qquad $\emptyfrac$
+\end{exemple}
+
+\begin{exemple}
+\blankfield{1.5}
+\halfblankfield{1}
+\end{exemple}
+
+\begin{exemple}
+\heft{4}{1.5} \quad Texte \midheft{2}{1} texte.
+\end{exemple}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{>{\ttfamily}l p{10cm}}
+		\textrm{\textbf{Commande}} & \textbf{Affiche} \\ \hline
+		\textbackslash blank\{l\} & une ligne de $l$ cm \\
+		\textbackslash blankspace & une case quadrillée de 0,5 cm, dans la ligne \\
+		\textbackslash midblank\{l\} & une bande quadrillée de $l$ cm, dans la ligne \\
+		\textbackslash emptyfrac & une fraction à compléter (en mode math) \\
+		\textbackslash heft\{l\}\{h\} & un quadrillage de cahier, $l\times h$ cm \\
+		\textbackslash midheft\{l\}\{h\} & idem, abaissé pour suivre la ligne de texte \\
+		\textbackslash blankfield\{h\} & quadrillage de 12 cm de large et $h$ cm de haut \\
+		\textbackslash halfblankfield\{h\} & quadrillage de 5,5 cm de large \\
+	\end{tabular}
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Maths
+\chapter{Mathématiques}
+
+\section{Ensembles, opérateurs et symboles}
+
+\begin{exemple}
+$\N \subset \Z \subset \D \subset \Q \subset \R \subset \C$
+
+$\PGCD(12;18)=6$, \ $\PPCM(4;6)=12$
+
+$\sgn(-3)$, \ $17 \Div 5$, \ $\mil[AB]$, \ $\h(x)$
+
+$z = 2\cis(30\degre)$, \ $\widehat{ABC}=45\degre$
+\end{exemple}
+
+\begin{exempleCote}{.55}
+$\lk \dfrac{a}{b} \rk^2$ \quad $f\lk x \rk$
+\end{exempleCote}
+
+\cmd{lk} et \cmd{rk} sont des raccourcis pour \cmd{left(} et \cmd{right)} : les
+parenthèses s'adaptent à la hauteur du contenu.
+
+\section{Vecteurs}
+
+\cmd{vect}\opt{nom}\argu{x}\argu{y} ou \cmd{vect}\opt{nom}\argu{x}\argu{y}\argu{z} écrit
+un vecteur en colonne ; le nom facultatif ajoute une flèche. À utiliser en mode math.
+
+\begin{exempleCote}{.55}
+$\vect[AB]{3}{-1}$ \qquad $\vect{1}{0}{-2}$
+
+$\vect[u]{x_B-x_A}{y_B-y_A}$
+\end{exempleCote}
+
+\section{Intervalles}
+
+\sousTitre{Intervalles schématiques}
+
+Une petite droite avec l'intervalle en couleur et ses bornes en dessous (le premier
+argument facultatif est l'échelle). La couleur est celle de la boîte courante.
+
+\begin{exempleCote}{.55}
+\closedInterval{$-2$}{$5$}
+\openInterval{$-2$}{$5$}
+
+\leftOpenInterval{$a$}{$b$}
+\rightOpenInterval[0.7]{$a$}{$b$}
+\end{exempleCote}
+
+\begin{exempleCote}{.55}
+\leftUnboundedInterval{]}{$3$}
+\leftUnboundedInterval{[}{$3$}
+
+\rightUnboundedInterval{[}{$-1$}
+\rightUnboundedInterval{]}{$-1$}
+\end{exempleCote}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{>{\ttfamily}l l}
+		\textrm{\textbf{Commande}} & \textbf{Intervalle} \\ \hline
+		\textbackslash closedInterval\{a\}\{b\} & $[a;b]$ \\
+		\textbackslash openInterval\{a\}\{b\} & $]a;b[$ \\
+		\textbackslash leftOpenInterval\{a\}\{b\} & $]a;b]$ \\
+		\textbackslash rightOpenInterval\{a\}\{b\} & $[a;b[$ \\
+		\textbackslash leftUnboundedInterval\{]\}\{b\} & $]-\infty;b]$ (ou \texttt{[} pour $]-\infty;b[$) \\
+		\textbackslash rightUnboundedInterval\{[\}\{a\} & $[a;+\infty[$ (ou \texttt{]} pour $]a;+\infty[$) \\
+	\end{tabular}
+\end{center}
+
+\sousTitre{Droite graduée}
+
+\cmd{graduatedAxis}\opt{options}\argu{min}\argu{max} dessine une droite graduée à
+l'échelle. Des intervalles exacts s'y ajoutent avec
+\cmd{addInterval}\opt{options}\argu{début}\argu{fin}, placé dans l'option \texttt{intervals}.
+
+\begin{exemple}
+\graduatedAxis[width=7cm]{-3}{4}
+
+{\graduatedAxis[width=7cm, step=0.5, subticks=4]{0}{2}}
+
+\graduatedAxis[width=7cm, intervals={
+	\addInterval[startSymbol={]}, endSymbol={]}, color=red]{-2}{1}
+	\addInterval[startSymbol={[}, endSymbol={>}, color=blue, offset=0.2]{0}{3.4}
+}]{-3}{3}
+\end{exemple}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{>{\ttfamily}l l p{7.5cm}}
+		\textrm{\textbf{Option}} & \textbf{Défaut} & \textbf{Effet} \\ \hline
+		width & 3.5cm & longueur totale de la droite \\
+		step & 1 & écart entre deux graduations numérotées \\
+		subticks & 0 & nombre de petites graduations entre deux grandes \\
+		overhang & step/2.1 & dépassement de la droite au-delà de min et max \\
+		no numbers & false & \texttt{no numbers} seul : graduations sans nombres \\
+		unit & false & \texttt{unit} seul : seulement $0$ et $1$ sont numérotés (avec \texttt{no numbers}) \\
+		intervals & & code ajouté au dessin, en général des \cmd{addInterval} \\
+	\end{tabular}
+\end{center}
+
+Options de \cmd{addInterval} : \texttt{startSymbol} et \texttt{endSymbol} (pointe TikZ :
+\texttt{[}, \texttt{]}, \texttt{>}, \dots), \texttt{color}, \texttt{offset} (décalage vertical).
+
+\attention{les options de \cmd{graduatedAxis} et de \cmd{addInterval} restent actives
+pour les droites suivantes du même groupe (même boîte, même environnement). Remettez
+\texttt{step=1} etc. si nécessaire, ou mettez la droite dans un groupe \texttt{\{…\}}, comme la deuxième droite de l'exemple.}
+
+\section{Repères et graphiques}
+
+L'environnement \env{repere}\opt{options} crée un repère orthonormé (\env{pgfplots})
+centré sur la page, avec quadrillage. On y trace avec \cmd{addplot}.
+
+\begin{exemple}
+\begin{repere}[xmin=-4.5, xmax=4.5, ymin=-2.5, ymax=5.5, width=7cm]
+	\addplot[blue, thick, domain=-3:3, samples=60] {x^2/2-1};
+	\addplot[red, thick, domain=-4:4] {-0.5*x+2};
+	\node[blue, right] at (axis cs:2.5,2.2) {$f$};
+\end{repere}
+\end{exemple}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{>{\ttfamily}l l p{7cm}}
+		\textrm{\textbf{Option}} & \textbf{Défaut} & \textbf{Effet} \\ \hline
+		xmin, xmax, ymin, ymax & $\pm 10,5$ & fenêtre (une graduation tous les 1) \\
+		width & \cmd{textwidth} & largeur du repère \\
+		xlabel, ylabel & $x$, $y$ & noms des axes \\
+		labelsize & \cmd{scriptsize} & taille des nombres sur les axes \\
+		addstyle & & autres options \env{pgfplots}, entre accolades \\
+	\end{tabular}
+\end{center}
+
+\sousTitre{Points ouverts et fermés}
+
+\cmd{discontinuity}\opt{options}\argu{point} dessine un rond vide (borne exclue),
+\cmd{continuity}\opt{options}\argu{point} un rond plein. Options : \texttt{color}
+(bleu par défaut) et \texttt{scale}.
+
+\begin{exemple}
+\begin{repere}[xmin=-3.5, xmax=3.5, ymin=-1.5, ymax=3.5, width=6cm,
+	addstyle={xtick distance=1}]
+	\addplot[blue, thick, domain=-3:1] {1};
+	\addplot[blue, thick, domain=1:3] {x-1};
+	\discontinuity{(axis cs:1,1)}
+	\continuity{(axis cs:1,0)}
+	\continuity[color=red, scale=1.5]{(axis cs:-3,1)}
+\end{repere}
+\end{exemple}
+
+\astuce{pour que les noms des points près du bord ne soient pas coupés :
+\cmd{pgfplotsset\{every axis/.append style=\{clip=false\}\}}.}
+
+\sousTitre{Fréquences cumulées}
+
+\env{CFPlot}\opt{options} : axes au bord, ordonnée en \% de 0 à 100 (pas de 5). Options :
+\texttt{xmax}, \texttt{ymax}, \texttt{xlabel}, \texttt{ylabel}, \texttt{scale} (fraction
+de \cmd{textwidth}, 0,8 par défaut), \texttt{addstyle}.
+
+\begin{exemple}
+\begin{CFPlot}[xmax=6.5, xlabel={Note}, scale=0.6]
+	\addplot[mark=*, royalblue, thick] coordinates
+		{(0,0) (1,10) (2,25) (3,55) (4,80) (5,95) (6,100)};
+\end{CFPlot}
+\end{exemple}
+
+Les styles \texttt{standardaxis} et \texttt{standardaxis2} (utilisé par \env{repere})
+et \texttt{statisticsaxis} (utilisé par \env{CFPlot}) peuvent aussi être donnés
+directement à un \env{axis} de \env{pgfplots}.
+
+\section{Géométrie}
+
+\env{tkz-euclide} est chargé : c'est l'outil à utiliser pour les constructions
+(médiatrices, bissectrices, arcs de compas, codages\dots).
+
+\begin{exemple}
+\begin{center}
+\begin{tikzpicture}
+	\tkzDefPoints{0/0/A, 5/0/B, 1.5/3/C}
+	\tkzDrawPolygon(A,B,C)
+	\tkzDefLine[mediator](A,B) \tkzGetPoints{M1}{M2}
+	\tkzDrawLine[thick, draw=red, add=-.2 and -.2](M1,M2)
+	\tkzDefMidPoint(A,B) \tkzGetPoint{I}
+	\tkzMarkSegments[mark=|](A,I I,B)
+	\tkzMarkRightAngle(B,I,M2)
+	\tkzDrawPoints(A,B,C,I)
+	\tkzLabelPoints[below](A,B)
+	\tkzLabelPoint[below left](I){$I$}
+	\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\end{center}
+\end{exemple}
+
+Le style TikZ \texttt{xkcd} donne un trait « à main levée » :
+
+\begin{exempleCote}{.55}
+\begin{tikzpicture}
+	\draw[xkcd, thick] (0,0) -- (3,0)
+		-- (3,1.5) -- cycle;
+\end{tikzpicture}
+\end{exempleCote}
+
+\section{Fractions illustrées}
+
+Cinq commandes représentent une fraction par un dessin. Options communes :
+\texttt{scale} (1), \texttt{color} (\texttt{black}), \texttt{opacity} (30, en \%)
+et \texttt{offset} (rotation du disque, en nombre de parts).
+
+\begin{exemple}
+\fracPie{3}{8} \quad
+\fracPie[color=royalblue, opacity=60, offset=2]{3}{8} \quad
+\fracPieOutline{3}{8} \quad
+\fracPie[scale=0.5, color=red]{1}{4}
+\end{exemple}
+
+\begin{exemple}
+\fracRectH{2}{5} \quad
+\fracRectV[color=forestgreen]{2}{5} \quad
+\fracRectTwoD[color=darkorange, opacity=50]{3,1,2}{4}
+\end{exemple}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{>{\ttfamily}l p{9.5cm}}
+		\textrm{\textbf{Commande}} & \textbf{Dessin} \\ \hline
+		\textbackslash fracPie\{k\}\{n\} & disque partagé en $n$ parts, $k$ colorées \\
+		\textbackslash fracPieOutline\{k\}\{n\} & seulement les $k$ parts colorées, sans le reste du disque \\
+		\textbackslash fracRectH\{k\}\{n\} & bande horizontale de 3 cm en $n$ parts, $k$ colorées \\
+		\textbackslash fracRectV\{k\}\{n\} & idem, verticale \\
+		\textbackslash fracRectTwoD\{k1,k2,…\}\{n\} & une colonne de $n$ cases par nombre de la liste ; $k_i$ cases colorées dans la colonne $i$ \\
+	\end{tabular}
+\end{center}
+
+\section{Tableaux}
+
+\sousTitre{Tableau de proportionnalité}
+
+\env{proptableau}\opt{largeur 1\textsuperscript{re} colonne}\opt{nombre de colonnes}\opt{largeur des colonnes},
+par défaut \opt{3.5cm}\opt{5}\opt{1cm}. Le contenu s'écrit comme un \env{tabular} :
+les lignes \cmd{hline} sont à mettre soi-même.
+
+\begin{exemple}
+\begin{proptableau}[3cm][4][1.2cm]
+	\hline
+	Litres d'essence & 10 & 25 & & 60 \\ \hline
+	Prix (\euro) & 17 & & 68 & \\ \hline
+\end{proptableau}
+\end{exemple}
+
+\sousTitre{Colonnes à largeur fixe}
+
+Les types de colonnes \texttt{L\{l\}}, \texttt{C\{l\}} et \texttt{R\{l\}} donnent une
+colonne de largeur $l$, alignée à gauche, au centre ou à droite et centrée
+verticalement ; \cmd{newline} y passe à la ligne.
+
+\begin{exempleCote}{.55}
+\begin{tabular}{|L{2cm}|C{1.5cm}|R{1.5cm}|}
+\hline
+gauche & centre & droite \\ \hline
+deux\newline lignes & $x$ & $12{,}5$ \\ \hline
+\end{tabular}
+\end{exempleCote}
+
+\section{Équations}
+
+\sousTitre{Balance}
+
+\cmd{equationBalance\{gauche\}\{droite\}} dessine une balance en équilibre avec
+les deux membres d'une équation sur les plateaux.
+
+\begin{exemple}
+\begin{center}
+\equationBalance{$3x+2$}{$11$}
+\end{center}
+\end{exemple}
+
+\sousTitre{Pyramide de calcul}
+
+\cmd{pyramide}\opt{opération}\argu{nombre d'étages}\argu{contenus} : les contenus sont
+donnés ligne par ligne, du sommet vers la base, séparés par des virgules ; laisser
+une case vide avec \texttt{\{\}}. Une petite légende à droite rappelle la règle
+(l'opération est \texttt{+} par défaut).
+
+\begin{exemple}
+\begin{center}
+\pyramide{3}{{},{},{},2,5,3}
+\qquad
+\pyramide[\cdot]{3}{60,{},{},2,5,{}}
+\end{center}
+\end{exemple}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Devoirs
+\chapter{Devoirs : la classe educExam}\label{ch:devoirs}
+
+\section{Un devoir complet}
+
+\begin{code}
+\documentclass[
+	classe = 5BIF,
+	date = 12.01.2027,
+	logo = LMA,
+	level = CA,
+	cna
+]{educExam}
+\usepackage{educMath}
+\classe{educMath -- Documentation}
+\date{Décembre 2026}
+\begin{document}
+	\devoir{2}{1}
+	\begin{quest}[(Sur cette feuille)]
+		...
+	\end{quest}
+	\SL{2}
+\end{document}
+\end{code}
+
+Le fichier complet est \fichier{doc/exemples/educMath-doc-devoir.tex} ; voici sa page :
+
+\pageExemple{.7}{educMath-doc-devoir.pdf}
+
+\section{Options de la classe}
+
+En plus des options communes (\texttt{classe}, \texttt{date}, \texttt{author}, \texttt{logo}) :
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{>{\ttfamily}l p{10cm}}
+		\textrm{\textbf{Option}} & \textbf{Effet} \\ \hline
+		cna & « \emph{L'usage de la calculatrice n'est pas permis!} » au-dessus du titre \\
+		ca & « \emph{Calculatrice autorisée, toutes les étapes de calcul doivent être explicitées!} » \\
+		test & le titre devient « Contrôle continu » au lieu de « Devoir en mathématiques » \\
+		level = CB & « Cours de base » au milieu de l'en-tête (\texttt{CA} : « Cours avancé ») \\
+		logo & sans valeur : logo LTC \\
+	\end{tabular}
+\end{center}
+
+\cmd{setSubtitle\{CA\}} dans le document a le même effet que \texttt{level = CA}. Pour le
+titre « Examen en mathématiques », écrire \cmd{def\textbackslash titleText\{\textbackslash examenTitle\}}
+avant \cmd{devoir}.
+
+\section{Le titre : \cmd{devoir}}
+
+\cmd{devoir}\opt{total}\argu{n}\argu{m} affiche « Devoir en mathématiques \RNum{2}.1 » pour
+\texttt{\textbackslash devoir\{2\}\{1\}} (le premier nombre en chiffres romains), la ligne
+« Nom: » et un grand cercle avec le total des points du devoir. Le total est calculé
+automatiquement (somme des questions et de \cmd{SL}) ; l'argument facultatif le
+remplace par un nombre fixe, par exemple \cmd{devoir[60]\{2\}\{1\}}.
+
+À partir de \cmd{devoir}, les listes \env{enumerate} sont numérotées \texttt{a)}, \texttt{b)}, \dots
+
+\section{Questions : \env{quest}}
+
+Chaque \env{quest} affiche « Question $n$ », un texte facultatif entre crochets et, à
+droite, un cercle avec la \textbf{somme des points donnés à l'intérieur}. Les points
+s'attribuent de deux manières : dans la marge (\cmd{points}) ou devant chaque
+sous-question (\env{questionEnum}).
+
+\begin{exemple}
+\begin{quest}[(Sur cette feuille)]
+	Résoudre l'équation $2x+3=11$.\points{2}
+
+	Vérifier la solution.\doublepoints{1}{1}
+
+	Représenter l'ensemble des solutions.\triplepoints{1}{1}{2}
+\end{quest}
+\end{exemple}
+
+\cmd{points\{2\}}, \cmd{doublepoints\{1\}\{1\}} et \cmd{triplepoints\{1\}\{1\}\{2\}} mettent
+une, deux ou trois cases de points dans la marge de droite, à la hauteur de la ligne.
+
+\section{Sous-questions : \env{questionEnum}}
+
+\env{questionEnum}\texttt{(n)} est une liste \env{tasks} sur $n$ colonnes (2 par défaut).
+L'argument de \cmd{task} donne la case de points et la lettre :
+
+\begin{exemple}
+\begin{quest}
+	Calculer.
+	\begin{questionEnum}(3)
+		\task[\noStar{1}] $2^3$
+		\task[\oneStar{2}] $\sqrt{16}$
+		\task[\twoStar{3}] $\lk -\dfrac{2}{3} \rk^2$
+		\task[\threeStar{4}] $\dfrac{2^5\cdot 3^2}{6^3}$
+		\task[\bonus{1}] $0^0$
+	\end{questionEnum}
+\end{quest}
+\end{exemple}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{>{\ttfamily}l p{9.5cm}}
+		\textrm{\textbf{Commande}} & \textbf{Effet} \\ \hline
+		\textbackslash noStar\{p\} & case de $p$ points et lettre suivante \\
+		\textbackslash oneStar\{p\} & idem, avec une étoile de difficulté \\
+		\textbackslash twoStar\{p\}, \textbackslash threeStar\{p\} & deux, trois étoiles \\
+		\textbackslash bonus\{p\} & points bonus ($\circledast$), \textbf{pas comptés} dans le total, pas de lettre \\
+		\textbackslash framedPoints\{p\} & seulement la case de points (comptée) ; \texttt{[false]} : non comptée \\
+		\textbackslash addOneStar\{p\} & étoile(s) seule(s), points comptés (aussi \cmd{addTwoStar}, \cmd{addThreeStar}) \\
+	\end{tabular}
+\end{center}
+
+\astuce{\cmd{task*[\textbackslash noStar\{2\}]} fait prendre toute la ligne à une
+sous-question. Pour une liste à une seule colonne : \texttt{\textbackslash begin\{questionEnum\}(1)}.}
+
+\section{Question à points fixes : \cmd{newquest}}
+
+\cmd{newquest}\opt{exposant}\argu{points} affiche un titre de question avec un nombre de
+points fixé à la main, sans environnement (l'ancienne façon de faire). Les points sont
+ajoutés au total du devoir.
+
+\begin{exemple}
+\newquest{4}
+Calculer l'aire du triangle.
+\end{exemple}
+
+\section{Soin, compétences, fin de page}
+
+\begin{exemple}
+\SL{2}
+\SLGeometrie{3}
+\end{exemple}
+
+\cmd{SL\{p\}} et \cmd{SLGeometrie\{p\}} ajoutent leurs points au total du devoir.
+
+\begin{exemple}
+\compTableau{S}{B}{TB}{NE}{I}
+\compTableauSix{}{}{}{}
+\end{exemple}
+
+\cmd{compTableau} prend 5 évaluations (nombres, figures, problèmes, argumenter,
+données) ; \cmd{compTableauSix} en prend 4. Laisser les arguments vides pour remplir à la main.
+
+\cmd{turnpage} écrit « Tourner la page svpl ! » en bas de la page et passe à la page suivante.
+
+\section{En-tête d'examen officiel}
+
+\cmd{entete\{session\}\{section\}\{I ou II\}\{durée\}} :
+
+\begin{exemple}
+\entete{2027}{GIG}{II}{3 heures}
+\end{exemple}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Corrigés
+\chapter{Corrigés}\label{ch:corriges}
+
+\section{Commandes pour rédiger un corrigé}
+
+Ces commandes viennent avec \env{educMath}, dans toutes les classes : il ne faut
+plus les définir dans le préambule (une ancienne définition locale reste acceptée).
+On les utilise en général dans des \cmd{solBox}.
+
+\begin{exemple}
+\solBox{
+	\sq{a}{$2^3\cdot 2^4 = 2^{3+4} = 2^7$ \pt{même base : on additionne les exposants}}
+	\sq{b}{Calculer $\abs{-3+4i}$.}
+	\[ \abs{-3+4i} = \sqrt{(-3)^2+4^2} = \sqrt{25} = 5 \expl{module} \]
+	\cote{0.45}{
+		\begin{align*}
+			3x-5 &= 7\\
+			\Leftrightarrow 3x &= 12\\
+			\Leftrightarrow x &= 4
+		\end{align*}
+	}\hfill
+	\cote{0.45}{Vérification : $3\cdot 4-5 = 7$ \checkmark}
+}
+\end{exemple}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{>{\ttfamily}l p{9.5cm}}
+		\textrm{\textbf{Commande}} & \textbf{Effet} \\ \hline
+		\textbackslash sq\{a\}\{texte\} & nouvelle ligne, « \textbf{a)} » en gras puis le texte \\
+		\textbackslash pt\{texte\} & courte explication grise entre parenthèses, poussée à droite \\
+		\textbackslash expl\{texte\} & idem, comme étiquette d'une équation centrée (\texttt{\textbackslash[…\textbackslash]}, \env{align}) \\
+		\textbackslash cote\{0.5\}\{…\} & colonne de la fraction donnée de la largeur, alignée en haut \\
+		\textbackslash abs\{x\} & valeur absolue ou module, barres de la bonne taille \\
+	\end{tabular}
+\end{center}
+
+\section{Énoncé et corrigé dans un même fichier}
+
+Le paquet \env{JWQuestionBank} (chargé à part) sépare l'énoncé de la solution :
+la solution n'est imprimée que dans le corrigé.
+
+\begin{code}
+\usepackage{JWQuestionBank}            % version élèves : solutions cachées
+\usepackage[corrige]{JWQuestionBank}   % corrigé : solutions affichées
+\end{code}
+
+\begin{exemple}
+\corrigeBanner
+\begin{question}
+	Calculer $(-2)^3$.
+\end{question}
+\begin{solution}
+	$(-2)^3 = (-2)\cdot(-2)\cdot(-2) = -8$
+\end{solution}
+\end{exemple}
+
+Dans la version élèves, la bannière et la boîte « Corrigé » disparaissent. On peut
+produire les deux PDF à partir d'un seul fichier, sans le modifier :
+\begin{code}
+pdflatex devoir.tex
+pdflatex -jobname=devoir_corrige "\def\qbcorrige{}\input{devoir.tex}"
+\end{code}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% TV
+\chapter{Travail de vacances : la classe TV}\label{ch:tv}
+
+La classe \env{TV} a les mêmes en-têtes que \env{educExam} et quelques options
+en plus : \texttt{eleve}, \texttt{email} (adresse donnée dans la lettre),
+\texttt{place} (lieu, Esch/Alzette par défaut) et \texttt{chapitres}. Sans valeur,
+\texttt{logo} donne le logo LTL.
+
+\cmd{TVtitlepage}\opt{durée en minutes}\argu{nom de l'élève} imprime deux pages :
+une page de garde et une lettre qui explique le travail (la liste des matières est
+à adapter dans \fichier{TV.cls}). La durée vaut 50 minutes par défaut.
+\cmd{TVtitlepageGIG} est la variante pour les classes GIG (deux titulaires).
+
+\begin{code}
+\documentclass[classe = 5BIF, date = 15.07.2027]{TV}
+\usepackage{educMath}
+\classe{educMath -- Documentation}
+\date{Décembre 2026}
+\begin{document}
+	\TVtitlepage[60]{Élève Test}
+	...
+\end{document}
+\end{code}
+
+\begin{center}
+	\fcolorbox{gray!50}{white}{\includegraphics[page=1, width=.44\linewidth]{exemples/educMath-doc-tv.pdf}}\hfill
+	\fcolorbox{gray!50}{white}{\includegraphics[page=2, width=.44\linewidth]{exemples/educMath-doc-tv.pdf}}
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fichiers
+\chapter{Organisation des fichiers}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabular}{>{\ttfamily}l p{10cm}}
+		\textrm{\textbf{Fichier}} & \textbf{Contenu} \\ \hline
+		educMath.sty & le paquet : charge \texttt{Utils/} et \texttt{Math/} ; \cmd{pyramide} \\
+		designBase.cls & classe de base : page, polices, \cmd{sqrt}, \cmd{leq} ; charge \texttt{Design/} \\
+		course.cls & cours ; \cmd{highlight} \\
+		educExam.cls & devoirs : \cmd{devoir}, \env{quest}, points, étoiles, \cmd{SL}, \cmd{entete}\dots \\
+		TV.cls & travail de vacances : \cmd{TVtitlepage} \\
+		exam.cls & ancien nom de \texttt{educExam} (avertissement) \\[.5em]
+		Utils/JWImports.sty & tous les paquets externes \\
+		Utils/JWColors.sty & les couleurs \\
+		Utils/JWClassCommon.sty & options, en-têtes et pieds de page communs aux classes \\[.5em]
+		Design/JWBoxes.sty & boîtes de théorèmes et d'exercices \\
+		Design/JWExercices.sty & \cmd{addexo…}, listes d'exercices regroupés \\
+		Design/JWFormats.sty & style des chapitres, sections, table des matières \\
+		Design/JWLists.sty & \env{multicolEnum}, \env{multicolItem} \\
+		Design/JWCorrige.sty & \cmd{sq}, \cmd{pt}, \cmd{expl}, \cmd{cote}, \cmd{abs} \\
+		Design/JWQuestionBank.sty & \env{question}, \env{solution}, \cmd{corrigeBanner} \\[.5em]
+		Math/JWGeneralPurposeMath.sty & ensembles, opérateurs, \cmd{lk}, zones de réponse \\
+		Math/JWAlgebra.sty & balance, vecteurs \\
+		Math/JWGraphs.sty & \env{repere}, \env{CFPlot}, intervalles, droites graduées \\
+		Math/JWTables.sty & \env{proptableau}, colonnes \texttt{L C R} \\
+		Math/JWGeometry.sty & style \texttt{xkcd} \\
+		Math/JWFractions.sty & fractions illustrées, \cmd{emptyfrac} \\
+	\end{tabular}
+\end{center}
+
+\end{document}

@@ -17,3 +17,7 @@ Tests/*.pdf
 *.fls
 *.totc
 *.auxlock
+
+# Documentation build files
+*.exa
+*.toc
