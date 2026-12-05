@@ -4,25 +4,19 @@
 
 %BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fonts and encoding
 \RequirePackage [T1]{fontenc}
-\RequirePackage [utf8]{inputenc}
 %\RequirePackage [french]{babel}  %%%%This breaks tkz euclide!!!!
 \RequirePackage[main=french,shorthands=off]{babel}
-\RequirePackage {scrlayer-scrpage}
 \RequirePackage {amsthm}
 \RequirePackage {amsmath}
 \RequirePackage {amssymb}
-\RequirePackage {amsfonts}
-\RequirePackage {latexsym}
 \RequirePackage {eurosym}
 %END_FOLD
 
 %BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Misc
 \RequirePackage [explicit]{titlesec}
-\RequirePackage [titles]{tocloft}
+%\RequirePackage [titles]{tocloft} % removed: not used, and not recommended with KOMA-Script
 
-\RequirePackage {color}
 \RequirePackage {setspace}
-\RequirePackage {mdwlist}
 \RequirePackage {ifthen}
 %\RequirePackage [pdfborder={0 0 0},colorlinks=true]{hyperref}
 \RequirePackage {stmaryrd}
@@ -33,7 +27,6 @@
 \RequirePackage {ragged2e}
 \RequirePackage {xargs}
 %\RequirePackage{adjustbox}
-\RequirePackage{keycommand}
 
 %END_FOLD
 
@@ -42,7 +35,7 @@
 \RequirePackage {tabularx}
 \RequirePackage {array}
 \RequirePackage [table]{xcolor}
-\RequirePackage {multicol, lipsum}
+\RequirePackage {multicol}
 \RequirePackage {multirow}
 \RequirePackage {tasks}
 \settasks{before-skip=\medskipamount,after-skip=\medskipamount}

@@ -1,30 +1,14 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{exam}[2018/09/25 Devoir en classe]
+\ProvidesClass{exam}[2026/12/04 Devoir en classe]
 
+\RequirePackage{JWClassCommon} % defaults, shared options, \classe, \saison, footer
 
-\def\leAuteur{Jeff Winandy}
-\date{} % no date in the header unless one is given
-\def\laDate{\@date} % set by the date option or by \date{...}
-\def\laClasse{SPECIFY CLASS}
-\def\laSaison{\empty}
-\def\init{Jeff Winandy}
-\def\logo{\empty}
-\def\caText{\empty}
 \def\rattrapage{\empty}
-%\def\rattrapage{}
 \def\titleText{\devoirTitle}
 
-\RequirePackage{xkeyval}
-%\define@key{course.cls}{logo}[LTL.png]{\def\logo{#1}}
-\DeclareOptionX{logo}[LTC.png]{\def\logo{#1}}
-\DeclareOptionX{saison}[]{\def\laSaison{#1}}
-\DeclareOptionX{classe}[SPECIFY CLASS]{\def\laClasse{#1}}
-\DeclareOptionX{date}[SPECIFY date]{\def\laDate{#1}}
-\DeclareOptionX{author}[Jeff Winandy]{\def\leAuteur{#1}}
+\JWDeclareCommonOptions{LTC.png}
 \DeclareOptionX{ca}{\def\caText{\ca}}
 \DeclareOptionX{cna}{\def\caText{\cna}}
-%\DeclareOptionX{rattrapage}{\def\rattrapage{Rattrapage}}
-%\DeclareOptionX{supplement}{\def\rattrapage{Supplément}}
 \DeclareOptionX{test}{\def\titleText{\testTitle}}
 \DeclareOptionX{level}{\def\rattrapage{#1}}
 \ProcessOptionsX
@@ -48,17 +32,8 @@
 \newcommand{\devoirTitle}{Devoir en mathématiques }
 \newcommand{\examenTitle}{Examen en mathématiques }
 
-\newcommand{\classe}[1]{
-	\def\laClasse{#1}
-}
-
-\newcommand{\saison}[1]{
-	\def\laSaison{#1}
-}
-
 \newcommand{\setSubtitle}[1]{\def\rattrapage{#1}}
 
-\providecommand{\scriptcolor}{black} 
 \setlength\parindent{0pt}
 
 %
@@ -174,41 +149,19 @@
 
 
 %---------------------- Headline/Footline
-\setheadwidth{\textwidth}
-%\setheadsepline{1pt}[\color{\scriptcolor}]
+\JWSetupPage
 
 \lohead{\laClasse}
-%\scshape\footnotesize FISAR
-
 \chead{\ifthenelse{\equal{\rattrapage}{CB}}{Cours de base}{\ifthenelse{\equal{\rattrapage}{CA}}{Cours avancé}{}}}
-%\scshape\footnotesize  version \the\day.\the\month.\the\year
-
-%\lehead{\llap{\thepage\enskip}{\color{\scriptcolor}\rule[-2mm]{1pt}{7mm}} \normalfont\bfseries \chaptertitle}
 \rehead{\laClasse}
 \ohead{\laDate}
-
-\setfootsepline{.5pt}[\color{\scriptcolor}]
-
-
-
-%\ifoot{\small \classe}
-%\cfoot{\normalfont\small \lycee}
-%\ofoot{\small \season}
-
-\ifoot{\scshape \leAuteur}
-\cfoot{}
-\ofoot{
-	\ifthenelse{\equal{\logo}\empty}
-	{}
-	{\includegraphics[height=1.5cm]{\logo}}
-}
 
 
 %-——————oir
 
 \newcommand{\RNum}[1]{\uppercase\expandafter{\romannumeral #1\relax}}
 \newcommand{\devoir}[3][\protect\number\totvalue{totalpoints}]{
-	\setenumerate[1]{label=\alph*), ref=\theenumi.\alph*}
+	\setlist[enumerate,1]{label=\alph*), ref=\theenumi.\alph*}
 	
 	\caText
 	\vspace{0.5cm}
@@ -334,7 +287,3 @@
 
 \newcommand{\SL}[1]{\SLBase{Soin et langage mathématique:}{#1}}
 \newcommand{\SLGeometrie}[1]{\SLBase{Soin, langage mathématique et précision des figures:}{#1}}
-
-\pagestyle{scrheadings}
-\renewcommand{\chapterpagestyle}{scrheadings}
-

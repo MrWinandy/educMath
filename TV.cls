@@ -1,23 +1,9 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{TV}[2018/09/25 TV]
+\ProvidesClass{TV}[2026/12/04 TV]
 
+\RequirePackage{JWClassCommon} % defaults, shared options, \classe, \saison, footer
 
-\def\leAuteur{Jeff Winandy}
-\date{} % no date in the header unless one is given
-\def\laDate{\@date} % set by the date option or by \date{...}
-\def\laClasse{SPECIFY CLASS}
-\def\laSaison{\empty}
-\def\init{Jeff Winandy}
-\def\logo{\empty}
-
-
-\RequirePackage{xkeyval}
-%\define@key{course.cls}{logo}[LTL.png]{\def\logo{#1}}
-\DeclareOptionX{logo}[LTL.png]{\def\logo{#1}}
-\DeclareOptionX{saison}[]{\def\laSaison{#1}}
-\DeclareOptionX{classe}[SPECIFY CLASS]{\def\laClasse{#1}}
-\DeclareOptionX{date}[SPECIFY date]{\def\laDate{#1}}
-\DeclareOptionX{author}[Jeff Winandy]{\def\leAuteur{#1}}
+\JWDeclareCommonOptions{LTL.png}
 \DeclareOptionX{email}[jeff.winandy@education.lu]{\def\email{#1}}
 \DeclareOptionX{eleve}[SPECIFY PERSON]{\newcommand{\eleve}{#1}}
 \DeclareOptionX{place}[Esch/Alzette]{\def\place{#1}}
@@ -34,15 +20,6 @@
 
 
 
-\newcommand{\classe}[1]{
-	\def\laClasse{#1}
-}
-
-\newcommand{\saison}[1]{
-	\def\laSaison{#1}
-}
-
-\providecommand{\scriptcolor}{black} 
 \setlength\parindent{0pt}
 
 
@@ -57,32 +34,11 @@
 }
 
 %---------------------- Headline/Footline
-\setheadwidth{\textwidth}
-%\setheadsepline{1pt}[\color{\scriptcolor}]
+\JWSetupPage
 
 \lohead{\laClasse}
-%\scshape\footnotesize FISAR
-
-
-%\lehead{\llap{\thepage\enskip}{\color{\scriptcolor}\rule[-2mm]{1pt}{7mm}} \normalfont\bfseries \chaptertitle}
 \rehead{\laClasse}
 \ohead{\laDate}
-
-\setfootsepline{.5pt}[\color{\scriptcolor}]
-
-
-
-%\ifoot{\small \classe}
-%\cfoot{\normalfont\small \lycee}
-%\ofoot{\small \season}
-
-\ifoot{\scshape \leAuteur}
-\cfoot{}
-\ofoot{
-	\ifthenelse{\equal{\logo}\empty}
-	{}
-	{\includegraphics[height=1.5cm]{\logo}}
-}
 
 %Titlepage
 \newcommand{\TVtitlepage}[2][50]{
@@ -260,10 +216,3 @@
 	\clearpage
 	\setcounter{page}{1}
 }
-
-
-
-
-\pagestyle{scrheadings}
-\renewcommand{\chapterpagestyle}{scrheadings}
-
