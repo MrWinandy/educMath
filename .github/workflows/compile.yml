@@ -14,7 +14,7 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q --no-install-recommends \
             latexmk texlive-latex-extra texlive-pictures texlive-lang-french \
-            texlive-science texlive-fonts-recommended cm-super lmodern
+            texlive-science texlive-plain-generic texlive-fonts-recommended cm-super lmodern
       - name: Compile every file in Tests/
         env:
           TEXINPUTS: "${{ github.workspace }}//:"
