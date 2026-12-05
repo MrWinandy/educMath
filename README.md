@@ -4,10 +4,11 @@ LaTeX classes and packages for math courses, exams and answer keys (French, Luxe
 
 ## Install
 
-Put the repository (or a clone of it) where TeX finds it, for example
-`/usr/local/texlive/texmf-local/tex/latex/educMath`, then run `sudo mktexlsr` once.
-After a `git pull` that adds new files, run `sudo mktexlsr` again.
-Without installing, set `TEXINPUTS=/path/to/educMath//:` when compiling.
+Clone the repository and run `./install.sh`: it links the folder into your personal
+texmf tree, so every editor and `pdflatex` find the package. `git pull` then updates it.
+For the machine-wide tree (texmf-local, where TeXstudio on a shared Mac looks) use
+`sudo ./install.sh local`; if you copy the files there instead, run `sudo mktexlsr`
+after adding new files. Without installing, set `TEXINPUTS=/path/to/educMath//:`.
 
 Compile with **pdfLaTeX**. Exams need 2–3 runs for the point totals; `latexmk` with the
 `.latexmkrc` in this repo does that automatically (copy it to `~/.latexmkrc`).
@@ -17,7 +18,7 @@ Compile with **pdfLaTeX**. Exams need 2–3 runs for the point totals; `latexmk`
 | Class | For | Options |
 | --- | --- | --- |
 | `course` | course notes | `classe`, `saison`, `author`, `logo`, `date` |
-| `exam` | tests and exams | same, plus `ca` / `cna` (calculator note), `test` (title "Contrôle continu"), `level=CB\|CA` |
+| `educExam` | tests and exams | same, plus `ca` / `cna` (calculator note), `test` (title "Contrôle continu"), `level=CB\|CA` |
 | `TV` | travail de vacances | same, plus `eleve`, `email`, `place`, `chapitres` |
 
 All classes build on `designBase` (KOMA `scrbook`, A4, 11pt). `author` defaults to Jeff Winandy;
@@ -26,7 +27,7 @@ write `author = {First Last}` with braces, or the space is lost. `logo` takes a 
 
 ## Main commands
 
-**Exams** (`exam`)
+**Exams** (`educExam`; the old name `exam` still works but warns)
 - `\devoir{n}{m}` title "Devoir en mathématiques n.m", name line and total-points circle
 - `\begin{quest}[(remark)] … \end{quest}` question with its own points circle (sum of the points inside)
 - `\points{2}`, `\doublepoints{1}{2}`, `\triplepoints{1}{1}{1}` points in the margin
@@ -58,7 +59,7 @@ write `author = {First Last}` with braces, or the space is lost. `logo` takes a 
 
 ```
 educMath.sty            loads Utils/ and Math/
-designBase.cls          base class; course.cls, exam.cls, TV.cls build on it
+designBase.cls          base class; course.cls, educExam.cls, TV.cls build on it
 Utils/                  imports, colors, shared class setup (JWClassCommon)
 Design/                 boxes, exercises, headings, lists, corrigé helpers, question bank
 Math/                   graphs, tables, fractions, algebra, geometry
