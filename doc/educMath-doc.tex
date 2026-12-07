@@ -951,8 +951,34 @@ On les utilise en général dans des \cmd{solBox}.
 		\textbackslash expl\{texte\} & idem, comme étiquette d'une équation centrée (\texttt{\textbackslash[…\textbackslash]}, \env{align}) \\
 		\textbackslash cote\{0.5\}\{…\} & colonne de la fraction donnée de la largeur, alignée en haut \\
 		\textbackslash abs\{x\} & valeur absolue ou module, barres de la bonne taille \\
+		\textbackslash calc\{calcul\}\{expl.\} & première ligne d'une chaîne de calculs, explication grise à droite \\
+		\textbackslash equi\{calcul\}\{expl.\} & ligne suivante, précédée de $\Leftrightarrow$ \\
+		\textbackslash egal\{calcul\}\{expl.\} & ligne suivante, précédée de $=$ \\
 	\end{tabular}
 \end{center}
+
+\section{Chaînes de calculs}
+
+\cmd{calc}, \cmd{equi} et \cmd{egal} écrivent une chaîne de calculs ligne par ligne, sans
+\env{align} ni \env{minipage} : le calcul à gauche (en style \og display \fg, les fractions
+sont donc grandes), l'explication grise poussée à droite. Laisser le second argument vide
+\verb|{}| pour ne pas mettre d'explication. Ces commandes fonctionnent aussi dans un
+\cmd{task} du paquet \env{tasks}, ce qui permet de présenter plusieurs exercices en colonnes.
+
+\begin{exemple}
+\solBox{
+	\begin{tasks}[label=\textbf{\arabic*)}](2)
+		\task Condition : $a \neq 0$
+			\calc{\frac{x}{a} + b = c}{}
+			\equi{\frac{x}{a} = c - b}{on soustrait $b$}
+			\equi{\boxed{x = a(c - b)}}{on multiplie par $a$}
+		\task
+			\calc{(2+3)^2}{}
+			\egal{5^2}{parenthèses}
+			\egal{\boxed{25}}{}
+	\end{tasks}
+}
+\end{exemple}
 
 \section{Énoncé et corrigé dans un même fichier}
 
@@ -1030,7 +1056,7 @@ une page de garde et une lettre qui explique le travail (la liste des matières 
 		Design/JWExercices.sty & \cmd{addexo…}, listes d'exercices regroupés \\
 		Design/JWFormats.sty & style des chapitres, sections, table des matières \\
 		Design/JWLists.sty & \env{multicolEnum}, \env{multicolItem} \\
-		Design/JWCorrige.sty & \cmd{sq}, \cmd{pt}, \cmd{expl}, \cmd{cote}, \cmd{abs} \\
+		Design/JWCorrige.sty & \cmd{sq}, \cmd{pt}, \cmd{expl}, \cmd{cote}, \cmd{abs}, \cmd{calc}, \cmd{equi}, \cmd{egal} \\
 		Design/JWQuestionBank.sty & \env{question}, \env{solution}, \cmd{corrigeBanner} \\[.5em]
 		Math/JWGeneralPurposeMath.sty & ensembles, opérateurs, \cmd{lk}, zones de réponse \\
 		Math/JWAlgebra.sty & balance, vecteurs \\
