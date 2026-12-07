@@ -46,7 +46,7 @@ for values with spaces use `\classe{…}`, `\saison{…}`, `\date{…}` or `\def
 - Lists: `multicolEnum[3]`, `multicolItem[2]` (items with `\task`)
 
 **Answer keys** (any class)
-- `\sq{a}{…}` sub-question "a)", `\pt{…}` grey note on the right, `\expl{…}` grey tag of a displayed equation, `\cote{0.5}{…}` top-aligned column, `\abs{x}`
+- `\sq{a}{…}` sub-question "a)", `\pt{…}` grey note on the right, `\expl{…}` grey tag of a displayed equation, `\cote{0.5}{…}` top-aligned column, `\abs{x}`; chains of calculations line by line with `\calc{math}{expl}` (first line), `\equi{math}{expl}` (⇔ line), `\egal{math}{expl}` (= line), also inside a `\task`
 - `\usepackage[corrige]{JWQuestionBank}`: `question` / `solution` environments, `\corrigeBanner`
 
 **Math**

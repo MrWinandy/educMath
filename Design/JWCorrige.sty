@@ -10,11 +10,33 @@
 %   \expl{text}       grey explanation as the tag of a displayed equation
 %   \cote{0.5}{...}   top-aligned minipage of the given fraction of \linewidth
 %   \abs{x}           absolute value / modulus |x| with growing bars
+%
+% Chains of calculations, one line per command (the step on the left in
+% display style, the grey explanation pushed to the right; leave it empty
+% for none). Works anywhere, also inside a \task of the tasks package:
+%   \calc{math}{expl}   first line of a chain
+%   \equi{math}{expl}   next line, starting with \Leftrightarrow
+%   \egal{math}{expl}   next line, starting with =
+%   \task \calc{2x+1=7}{}
+%         \equi{2x=6}{on soustrait 1}
+%         \equi{\boxed{x=3}}{on divise par 2}
 
 \newcommand{\JWC@pt}[1]{\null\nobreak\hfill{\small\color{gray}(#1)}}
 \newcommand{\JWC@sq}[2]{\par\medskip\textbf{#1)}~#2}
 \newcommand{\JWC@expl}[1]{\tag*{\small\color{gray}(#1)}}
 \newcommand{\JWC@cote}[2]{\begin{minipage}[t]{#1\linewidth}\vspace{-\baselineskip}#2\end{minipage}}
+% one line of a chain: #1 symbol, #2 math, #3 explanation
+\newlength{\JWCsymbolwidth}\setlength{\JWCsymbolwidth}{1.8em}
+\newcommand{\JWC@line}[3]{%
+	\par\addvspace{0.25\baselineskip}\noindent
+	\makebox[\JWCsymbolwidth][l]{$#1$}$\displaystyle #2$%
+	\ifx\relax#3\relax\else\nobreak\hfill{\small\color{gray}(#3)}\fi
+	\par
+}
+\newcommand{\calc}[2]{\JWC@line{}{#1}{#2}}
+\newcommand{\equi}[2]{\JWC@line{\Leftrightarrow}{#1}{#2}}
+\newcommand{\egal}[2]{\JWC@line{=}{#1}{#2}}
+
 \newcommand{\JWC@abs}[1]{\left| #1 \right| }
 
 \AtBeginDocument{%
