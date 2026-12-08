@@ -208,3 +208,5 @@
 	\clearpage
 	\setcounter{page}{1}
 }
+
+\JWLoadTheme % theme=... option, see JWClassCommon.sty

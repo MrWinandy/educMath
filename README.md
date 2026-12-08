@@ -19,7 +19,7 @@ Compile with **pdfLaTeX**. Exams need 2–3 runs for the point totals; `latexmk`
 
 | Class | For | Options |
 | --- | --- | --- |
-| `course` | course notes | `classe`, `saison`, `author`, `logo`, `date` |
+| `course` | course notes | `classe`, `saison`, `author`, `logo`, `date`, `theme` |
 | `educExam` | tests and exams | same, plus `ca` / `cna` (calculator note), `test` (title "Contrôle continu"), `level=CB\|CA` |
 | `TV` | travail de vacances | same, plus `eleve`, `email`, `place`, `chapitres` |
 
@@ -27,6 +27,10 @@ All classes build on `designBase` (KOMA `scrbook`, A4, 11pt). `author` defaults 
 LaTeX removes spaces from class options, even inside braces (`classe = {1re GIG}` gives "1reGIG"):
 for values with spaces use `\classe{…}`, `\saison{…}`, `\date{…}` or `\def\leAuteur{…}` in the preamble. `logo` takes a file name
 (`LMA`, `LTC`, `LGE`, `LTL`, `LTMA`, `LMRL`). Load `\usepackage{educMath}` after the class.
+
+`theme=classic` (default) or `theme=compact` picks the look, e.g. `\documentclass[theme=compact, classe=2BIF]{course}`.
+The compact theme has sans-serif headings with thin rules, left-bar boxes that never split across pages,
+tighter spacing and a smaller logo; same commands and environments. Themes live in `Design/JWTheme-<name>.sty`.
 
 ## Main commands
 

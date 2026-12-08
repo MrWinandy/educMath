@@ -210,3 +210,5 @@
 
 \newcommand{\SL}[1]{\SLBase{Soin et langage mathématique:}{#1}}
 \newcommand{\SLGeometrie}[1]{\SLBase{Soin, langage mathématique et précision des figures:}{#1}}
+
+\JWLoadTheme % theme=... option, see JWClassCommon.sty

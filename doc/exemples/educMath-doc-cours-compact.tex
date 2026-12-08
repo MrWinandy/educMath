@@ -1,0 +1,26 @@
+% La même page de cours avec le thème compact (documentation educMath).
+\documentclass[theme = compact, classe = 2BIF, saison = 2026/2027, logo = LMA]{course}
+\usepackage{educMath}
+
+\begin{document}
+	\setcounter{chapter}{1}
+	\chapter{Fonctions}
+	\section{Généralités}
+
+	\begin{defn}[Fonction]
+		Une \highlight{fonction} $f$ associe à chaque nombre $x$ d'un ensemble $D_f$
+		au plus un nombre $f(x)$, appelé l'\highlight{image} de $x$.
+	\end{defn}
+
+	\addexemple{Pour $f(x)=x^2$ on a $f(3)=9$ : l'image de $3$ est $9$.}
+
+	\begin{prop}[Image d'une somme]
+		En général, $f(a+b) \neq f(a)+f(b)$.
+	\end{prop}
+
+	\addexoInline{Calculer $f(-2)$ pour $f(x)=3x-1$.}{$f(-2)=3\cdot(-2)-1=-7$}
+
+	\begin{repere}[xmin=-3.5, xmax=3.5, ymin=-1.5, ymax=5.5, width=5cm]
+		\addplot[blue, thick, domain=-2.3:2.3, samples=50] {x^2};
+	\end{repere}
+\end{document}

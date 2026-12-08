@@ -166,6 +166,7 @@ A4, 11\,pt, recto seul) et acceptent les options suivantes.
 		date = 12.01.2027 & date en haut à droite (\env{educExam}, \env{TV}) \\
 		author = Winandy & nom en bas à gauche ; par défaut Jeff Winandy (espaces : voir ci-dessous) \\
 		logo = LMA & logo en bas à droite : \texttt{LMA}, \texttt{LTC}, \texttt{LGE}, \texttt{LTL}, \texttt{LTMA}, \texttt{LMRL} ; \texttt{logo} sans valeur donne le logo par défaut de la classe \\
+		theme = compact & apparence du document : \texttt{classic} (par défaut) ou \texttt{compact} ; voir section \ref{sec:themes} \\
 	\end{tabular}
 \end{center}
 
@@ -203,6 +204,44 @@ sections ont le style encadré de cette documentation. Voici une page produite p
 le fichier \fichier{doc/exemples/educMath-doc-cours.tex} :
 
 \pageExemple{.55}{educMath-doc-cours.pdf}
+
+\section{Thèmes : classic et compact}\label{sec:themes}
+
+L'option de classe \texttt{theme} choisit l'apparence du document. Le contenu ne
+change pas : toutes les commandes et tous les environnements gardent leur nom.
+\begin{itemize}
+	\item \texttt{theme = classic} (par défaut) : l'apparence décrite dans cette
+	documentation. Un document sans l'option \texttt{theme} ne change pas.
+	\item \texttt{theme = compact} : une version plus sobre et plus dense. Titres en
+	police sans empattement (Source Sans Pro) avec un simple filet, boîtes avec une
+	barre de couleur à gauche et un fond léger au lieu d'un cadre arrondi, marges
+	internes et interlignes plus petits, logo plus petit. Un cours prend environ
+	20\,\% de pages en moins.
+\end{itemize}
+
+\begin{verbatim}
+\documentclass[theme = compact, classe = 2BIF, saison = 2026/2027, logo = LMA]{course}
+\end{verbatim}
+
+\begin{center}
+	\begin{minipage}[t]{.48\linewidth}\centering
+		\texttt{theme = classic}\\[3pt]
+		\fcolorbox{gray!50}{white}{\includegraphics[width=.95\linewidth]{exemples/educMath-doc-cours.pdf}}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{.48\linewidth}\centering
+		\texttt{theme = compact}\\[3pt]
+		\fcolorbox{gray!50}{white}{\includegraphics[width=.95\linewidth]{exemples/educMath-doc-cours-compact.pdf}}
+	\end{minipage}
+\end{center}
+
+Dans le thème compact, aucune boîte ne se coupe entre deux pages : une boîte qui ne
+tient plus passe à la page suivante. Pour un exercice plus long qu'une page, on peut
+autoriser la coupure dans le préambule avec
+\cmd{tcbset\{JWexoBox/.append style=\{breakable\}\}}. L'option fonctionne aussi
+avec \env{educExam} et \env{TV} : elle y change les boîtes, les polices de
+l'en-tête et du pied de page et les listes, mais pas le titre du devoir ni les
+questions. Un thème est un fichier \fichier{Design/JWTheme-<nom>.sty}, chargé à la
+fin de la classe ; un nom inconnu donne un avertissement et le thème classic.
 
 \section{Mettre en évidence}
 
@@ -1056,6 +1095,7 @@ une page de garde et une lettre qui explique le travail (la liste des matières 
 		Design/JWExercices.sty & \cmd{addexo…}, listes d'exercices regroupés \\
 		Design/JWFormats.sty & style des chapitres, sections, table des matières \\
 		Design/JWLists.sty & \env{multicolEnum}, \env{multicolItem} \\
+		Design/JWTheme-compact.sty & thème compact (option \texttt{theme = compact}) \\
 		Design/JWCorrige.sty & \cmd{sq}, \cmd{pt}, \cmd{expl}, \cmd{cote}, \cmd{abs}, \cmd{calc}, \cmd{equi}, \cmd{egal} \\
 		Design/JWQuestionBank.sty & \env{question}, \env{solution}, \cmd{corrigeBanner} \\[.5em]
 		Math/JWGeneralPurposeMath.sty & ensembles, opérateurs, \cmd{lk}, zones de réponse \\

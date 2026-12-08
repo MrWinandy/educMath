@@ -1,0 +1,45 @@
+% Smoke test for the compact theme (theme=compact) of the course class.
+\documentclass[theme = compact, classe = 2BIF, saison = 2026/2027, logo = LMA]{course}
+\usepackage{educMath}
+
+\begin{document}
+	\chapter{Chapitre test}
+	\section{Section test}
+
+	\begin{defn}[Définition] Texte \highlight{important}. \end{defn}
+	\begin{prop}[Propriété] $\sqrt{2} \in \R \setminus \Q$ \end{prop}
+	\begin{thm}[Théorème] $a^2+b^2=c^2$ \end{thm}
+	\begin{rappel}[Rappel] Texte. \end{rappel}
+	\begin{activite}[Activité] Texte. \end{activite}
+	\begin{station}[] Texte. \end{station}
+	\begin{checkpoint}[] Texte. \end{checkpoint}
+	\begin{algo}[Algorithme] Étape 1 \end{algo}
+	\begin{retenir}[] Texte. \end{retenir}
+	\begin{regle}[] Texte. \end{regle}
+
+	\addexemple{Exemple.}
+	\addobservation{Observation.}
+	\addexoInlineNoSol{Exercice sans solution.}
+	\addexoInline{Exercice}{Solution}
+	\addexoInlineVertical{Exercice}{Solution}
+	\addexoInlineDouble{Exercice A}{Exercice B}
+	\addexo{Exercice regroupé}{Solution regroupée}
+	\addexoNoMark{Exercice sans marque}{Solution}
+	\addexoCB{Cours de base}{Solution}
+	\addexoCA{Cours avancé}{Solution}
+
+	\begin{multicolEnum}[3]
+		\task un \task deux \task trois
+	\end{multicolEnum}
+	\begin{multicolItem}[2]
+		\task un \task deux
+	\end{multicolItem}
+
+	Trous : \blank{2}, \blankspace, \midblank{1}, $\emptyfrac$
+	\blankfield{2}
+	\halfblankfield{1}
+	\heft{6}{1}
+
+	\printExoswithBreaksAfter
+	\printSolswithBreaksAfter
+\end{document}
