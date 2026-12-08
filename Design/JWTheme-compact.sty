@@ -1,0 +1,197 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{JWTheme-compact}[2026/12/08 educMath compact theme]
+
+% Compact theme, selected with the class option  theme=compact :
+%     \documentclass[theme=compact, classe=2BIF, logo=LMA]{course}
+%
+% Loaded last by \JWLoadTheme (JWClassCommon.sty). It only restyles what the
+% classic theme draws; every command and environment keeps its name and its
+% arguments, so a document changes theme by changing the class option only.
+%
+% Design: sans-serif headings and labels, thin rules instead of big framed
+% headings, boxes with a coloured left bar and a light tint, smaller paddings
+% and a tighter line spacing.
+
+%BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Fonts and colours
+% Source Sans Pro for headings, labels, header and footer (body and maths stay
+% in Latin Modern). Falls back to Latin Modern Sans if the font is missing.
+\IfFileExists{sourcesanspro.sty}{\RequirePackage[semibold]{sourcesanspro}}{}
+
+\definecolor{JWaccent}{RGB}{31, 58, 104}     % headings, rules
+\definecolor{JWmuted}{RGB}{110, 118, 130}    % header/footer text, labels
+
+% Box colours: same meaning as in the classic theme, slightly deeper tones
+\definecolor{JWcDefn}{RGB}{190, 45, 45}
+\definecolor{JWcActivite}{RGB}{196, 108, 28}
+\definecolor{JWcProp}{RGB}{34, 125, 70}
+\definecolor{JWcRappel}{RGB}{0, 130, 140}
+\definecolor{JWcThm}{RGB}{205, 70, 20}
+\definecolor{JWcStation}{RGB}{60, 60, 60}
+\definecolor{JWcAlgo}{RGB}{45, 85, 175}
+\definecolor{JWcRegle}{RGB}{115, 60, 165}
+\definecolor{JWcExo}{RGB}{45, 85, 175}
+\definecolor{JWcExemple}{RGB}{215, 135, 0}
+\def\scriptcolor{JWaccent}
+%END_FOLD
+
+%BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Page layout and spacing
+\KOMAoptions{DIV=16}            % slightly larger text area (classic: DIV=15)
+\linespread{1.1}                % classic course: 1.2
+\setlist{itemsep=1pt, parsep=0pt, topsep=3pt}
+\setlist[itemize,1]{label={\textcolor{\baseColor!70!black}{\small\textbullet}}}
+\setlist[itemize,2]{label={\textcolor{\baseColor!70!black}{\scriptsize$\circ$}}}
+\settasks{before-skip=3pt, after-skip=3pt}
+\providecommand{\highlight}{}
+\renewcommand{\highlight}[1]{{\color{\baseColor!85!black}#1}}
+%END_FOLD
+
+%BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Header / footer
+% Only the look changes; each class keeps its own header/footer contents.
+\def\JWlogoheight{.8cm}
+\setkomafont{pageheadfoot}{\normalfont\sffamily\small\color{JWmuted}}
+\setkomafont{pagenumber}{\sffamily\bfseries\color{JWaccent}}
+\KOMAoptions{headsepline=.4pt, footsepline=.4pt}
+\setkomafont{headsepline}{\color{JWmuted!40}}
+\setkomafont{footsepline}{\color{JWmuted!40}}
+\ifoot{\leAuteur}
+\@ifclassloaded{course}{\ohead{\pagemark}}{}
+%END_FOLD
+
+%BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Headings
+% Chapter: big number, small "CHAPITRE" label and title, thin rule below.
+\newcommand{\JWchapterhead}[1]{%
+	\begin{minipage}[b]{\textwidth}
+		\setbox0=\hbox{\fontsize{44}{44}\selectfont\bfseries\thechapter}%
+		\noindent\textcolor{JWaccent}{\box0}\hspace{12pt}%
+		\parbox[b]{\dimexpr\textwidth-\wd0-12pt\relax}{\raggedright
+			{\small\color{JWmuted}CHAPITRE}\\[1pt]
+			{\LARGE\bfseries\color{JWaccent}#1}}\par
+		\vspace{5pt}{\color{JWaccent}\rule{\textwidth}{.8pt}}
+	\end{minipage}}
+\titleformat{\chapter}[block]{\normalfont\sffamily}{}{0pt}{\JWchapterhead{#1}}
+\titleformat{name=\chapter,numberless}[block]{\normalfont\sffamily\LARGE\bfseries\color{JWaccent}}{}{0pt}
+	{#1}[{\vspace{3pt}\titlerule[.8pt]}]
+\titlespacing*{\chapter}{0pt}{0pt}{16pt}
+
+% Section: number in the accent colour, title may wrap, hairline below.
+\titleformat{\section}[hang]{\normalfont\sffamily\Large\bfseries\color{JWaccent!90!black}}
+	{\textcolor{JWaccent!60}{\thesection}}{.7em}{#1}
+	[{\vspace{1pt}\color{JWaccent!30}\titlerule[.6pt]}]
+\titleformat{name=\section,numberless}[hang]{\normalfont\sffamily\Large\bfseries\color{JWaccent!90!black}}
+	{}{0pt}{#1}[{\vspace{1pt}\color{JWaccent!30}\titlerule[.6pt]}]
+\titlespacing*{\section}{0pt}{14pt plus 4pt minus 2pt}{8pt plus 2pt}
+
+\titleformat{\subsection}[hang]{\normalfont\sffamily\large\bfseries\color{JWaccent!90!black}}
+	{\textcolor{JWaccent!60}{\thesubsection}}{.6em}{#1}
+\titleformat{name=\subsection,numberless}[hang]{\normalfont\sffamily\large\bfseries\color{JWaccent!90!black}}
+	{}{0pt}{#1}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt plus 1pt}
+%END_FOLD
+
+%BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Theorem-like boxes (defn, prop, algo, ...)
+% Two kinds, as in the classic theme:
+%  - envBoxBase (defn, prop, thm, ...): light tint + coloured left bar
+%  - algoBox    (algo, regle, retenir): white + coloured left bar
+% Title line: "Définition 3 · <optional title>". Boxes never break across pages.
+\tcbset{
+	JWenvBox/.style={
+		enhanced, unbreakable, sharp corners,
+		colback=#1!5, colframe=#1, boxrule=0pt, leftrule=2.5pt,
+		boxsep=0pt, left=8pt, right=8pt, top=3pt, bottom=6pt,
+		toptitle=5pt, bottomtitle=2pt,
+		colbacktitle=#1!5, coltitle=#1!80!black, titlerule=0pt,
+		fonttitle=\sffamily\normalsize,
+		before skip=9pt plus 2pt, after skip=9pt plus 2pt,
+	},
+	JWalgoBox/.style={JWenvBox=#1, colback=white, colbacktitle=white},
+}
+\newcommand{\JWboxtitle}[2]{% #1 = label with number, #2 = optional title
+	{\bfseries #1}%
+	\if\relax\detokenize{#2}\relax\else\enspace\textperiodcentered\enspace#2\fi}
+
+% \JWCompactTheorem{counter}{Title}{colour}{environment}{envBoxBase|algoBox}
+% Same arguments as \JWAddNewTheoremStyle; (re)defines the environment.
+\newcommand{\JWCompactTheorem}[5]{%
+	\@ifundefined{c@#1}{\newcounter{#1}}{}%
+	\def\JW@kind{#5}\def\JW@algo{algoBox}%
+	\ifx\JW@kind\JW@algo
+		\tcbset{JWbox#4/.style={JWalgoBox=#3}}%
+	\else
+		\tcbset{JWbox#4/.style={JWenvBox=#3}}%
+	\fi
+	\DeclareDocumentEnvironment{#4}{O{}}{%
+		\def\baseColor{#3}%
+		\refstepcounter{#1}%
+		\begin{tcolorbox}[JWbox#4, title={\JWboxtitle{#2 \arabic{#1}}{##1}}]%
+		\addcontentsline{toc}{subsection}{#2 \arabic{#1}: ##1}%
+	}{\end{tcolorbox}}%
+}
+% New environments defined later by a document get the compact look too.
+\renewcommand{\JWAddNewTheoremStyle}[5]{\JWCompactTheorem{#1}{#2}{#3}{#4}{#5}}
+
+\JWCompactTheorem{definitionEnv}{Définition}{JWcDefn}{defn}{envBoxBase}
+\JWCompactTheorem{stationEnv}{Station}{JWcStation}{station}{envBoxBase}
+\JWCompactTheorem{activityEnv}{Activité}{JWcActivite}{activite}{envBoxBase}
+\JWCompactTheorem{propEnv}{Propriété}{JWcProp}{prop}{envBoxBase}
+\JWCompactTheorem{rappelEnv}{Rappel}{JWcRappel}{rappel}{envBoxBase}
+\JWCompactTheorem{thmEnv}{Théorème}{JWcThm}{thm}{envBoxBase}
+\JWCompactTheorem{checkpointenv}{Checkpoint}{JWcProp}{checkpoint}{envBoxBase}
+\JWCompactTheorem{algoEnv}{Algorithme}{JWcAlgo}{algo}{algoBox}
+\JWCompactTheorem{retenirEnv}{À retenir}{JWcRappel}{retenir}{algoBox}
+\JWCompactTheorem{regleEnv}{Règle}{JWcRegle}{regle}{algoBox}
+%END_FOLD
+
+%BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Exercise / example boxes
+% No frame: a coloured left bar and a small label "Exercice 3" above the
+% text. Unlike the classic theme, these boxes do not break across pages: a
+% box that does not fit moves to the next page. For a document with an
+% exercise longer than a page, allow breaks again with
+%     \tcbset{JWexoBox/.append style={breakable}}
+\tcbset{
+	JWexoBox/.style={
+		enhanced, unbreakable, lines before break=5, sharp corners,
+		colback=white, colframe=#1, boxrule=0pt, leftrule=1.2pt,
+		boxsep=0pt, left=8pt, right=4pt, top=2pt, bottom=3pt,
+		toptitle=2pt, bottomtitle=2pt, titlerule=0pt,
+		colbacktitle=white, coltitle=#1!85!black,
+		fonttitle=\sffamily\bfseries\normalsize,
+		before skip=8pt plus 2pt, after skip=8pt plus 2pt,
+	}
+}
+% Same arguments as the classic \JWAddNewExoStyle; (re)defines the command.
+\renewcommand{\JWAddNewExoStyle}[4]{%
+	\@ifundefined{c@#1}{\newcounter{#1}[chapter]}{}%
+	\providecommand{#4}{}%
+	\renewcommand{#4}[1]{%
+		\def\baseColor{#3}%
+		\refstepcounter{#1}%
+		\par\Needspace{4\baselineskip}%
+		\begin{tcolorbox}[JWexoBox=#3, title={#2 \arabic{#1}}]
+			\settasks{before-skip=3pt,after-skip=2pt}%
+			##1
+		\end{tcolorbox}\par}%
+}
+
+\JWAddNewExoStyle{exercicesEnv}{Exercice}{JWcExo}{\exoBox}
+\JWAddNewExoStyle{solutionsEnv}{Solution}{JWcExo}{\solBox}
+\JWAddNewExoStyle{exemplesEnv}{Exemple}{JWcExemple}{\exempleBox}
+\JWAddNewExoStyle{obsEnv}{Observation}{JWcExemple}{\obsBox}
+\renewcommand{\exoMark}{%
+	\refstepcounter{exercicesEnv}%
+	\par\noindent{\sffamily\bfseries\color{JWcExo}Exercice \arabic{exercicesEnv}}\par}
+
+% Grouped exercise lists (\printExoswithBreaksAfter, \printSolswithBreaksAfter)
+\def\exoColor{JWcExo}
+\tikzset{exosty/.style={anchor=base, rectangle, rounded corners=2pt, inner sep=1.5pt,
+		color=white, fill=\exoColor, minimum width=.6cm, minimum height=.4cm, font=\sffamily\small}}
+%END_FOLD
+
+%BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Table of contents
+\renewcommand{\l@chapter}[2]{%
+	\addvspace{.8em}\pagebreak[3]\noindent
+	{\sffamily\bfseries\large\color{JWaccent}#1\hfill#2}\par\nopagebreak}
+\renewcommand{\l@section}[2]{%
+	\noindent\hspace{0.5cm}{\sffamily #1}\dottedtocline#2\par\nopagebreak[2]}
+%END_FOLD
+
+\endinput

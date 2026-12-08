@@ -24,3 +24,5 @@
 
 \cfoot{\laSaison}
 %END_FOLD
+
+\JWLoadTheme % theme=... option, see JWClassCommon.sty

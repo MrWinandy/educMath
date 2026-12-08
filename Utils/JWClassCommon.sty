@@ -17,6 +17,7 @@
 \def\logo{\empty}
 \def\caText{\empty}
 \def\JWlogoheight{1.5cm} % height of the logo in the footer
+\def\JW@theme{classic}   % visual theme, see \JWLoadTheme
 %END_FOLD
 
 %BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Shared class options
@@ -28,6 +29,7 @@
 	\DeclareOptionX{classe}[SPECIFY CLASS]{\def\laClasse{##1}}%
 	\DeclareOptionX{date}[SPECIFY date]{\def\laDate{##1}}%
 	\DeclareOptionX{author}[Jeff Winandy]{\def\leAuteur{##1}}%
+	\DeclareOptionX{theme}[classic]{\def\JW@theme{##1}}%
 }
 %END_FOLD
 
@@ -48,6 +50,24 @@
 	\ifoot{\scshape \leAuteur}%
 	\cfoot{}%
 	\ofoot{\ifthenelse{\equal{\logo}\empty}{}{\includegraphics[height=\JWlogoheight]{\logo}}}%
+}
+%END_FOLD
+
+%BEGIN_FOLD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Themes
+% Option theme=<name> (default: classic). The classic look is built into the
+% Design/ packages; any other theme is a package JWTheme-<name>.sty that is
+% loaded last and restyles headings, boxes, header/footer and spacing.
+% All commands and environments keep their names, so a document switches
+% theme by changing only the class option.
+% \JWLoadTheme: call it at the very end of the class.
+\newcommand*{\JWLoadTheme}{%
+	\def\JW@classic{classic}%
+	\ifx\JW@theme\JW@classic\else
+		\IfFileExists{JWTheme-\JW@theme.sty}%
+			{\RequirePackage{JWTheme-\JW@theme}}%
+			{\PackageWarningNoLine{JWClassCommon}{Unknown theme `\JW@theme'
+				(no file JWTheme-\JW@theme.sty).\MessageBreak Using the classic theme}}%
+	\fi
 }
 %END_FOLD
 
