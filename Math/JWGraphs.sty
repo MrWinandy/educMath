@@ -107,15 +107,19 @@
 
 \makeatother
 
-\newcommand{\discontinuity}[2][]{
-	\pgfkeys{/JW/fcts/.cd,#1}
-	\edef\curColor{\pgfkeysvalueof{/JW/fcts/color}}
-	\draw[\curColor,fill=white] #2 circle (0.1*\pgfkeysvalueof{/JW/fcts/scale});
+% The color and scale are expanded right away: inside a pgfplots axis, \draw is
+% only executed at \end{axis}, so a macro such as \curColor would otherwise take
+% the value of the last call and give every point the same color. The keys stay
+% local to each call (a scale or color does not leak into the next point).
+\newcommand{\discontinuity}[2][]{%
+	\begingroup\pgfkeys{/JW/fcts/.cd,#1}%
+	\edef\JWpointDraw{\noexpand\draw[\pgfkeysvalueof{/JW/fcts/color},fill=white]\unexpanded{#2} circle (0.1*\pgfkeysvalueof{/JW/fcts/scale});}%
+	\expandafter\endgroup\JWpointDraw
 }
-\newcommand{\continuity}[2][]{
-	\pgfkeys{/JW/fcts/.cd,#1}
-	\expandafter\colorlet\expandafter{curColor}{\pgfkeysvalueof{/JW/fcts/color}}
-	\draw[curColor,fill=curColor] #2 circle (0.1*\pgfkeysvalueof{/JW/fcts/scale});
+\newcommand{\continuity}[2][]{%
+	\begingroup\pgfkeys{/JW/fcts/.cd,#1}%
+	\edef\JWpointDraw{\noexpand\draw[\pgfkeysvalueof{/JW/fcts/color},fill=\pgfkeysvalueof{/JW/fcts/color}]\unexpanded{#2} circle (0.1*\pgfkeysvalueof{/JW/fcts/scale});}%
+	\expandafter\endgroup\JWpointDraw
 }
 
 
